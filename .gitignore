@@ -21,3 +21,9 @@ claude_log.txt
 concerns.txt
 downloads/Henry_Blair_CV_*.pdf
 tasks_accomplished.txt
+
+# The alebani app's working files are symlinked into its project folder for
+# local convenience. The published copy lives at /alebani/; these must not ship.
+/projects/deutsch-meistern/*
+!/projects/deutsch-meistern/index.html
+!/projects/deutsch-meistern/figures/

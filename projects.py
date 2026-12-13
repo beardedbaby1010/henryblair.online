@@ -2477,31 +2477,37 @@ PROJECTS = [
     },
     {
         "slug": "deutsch-meistern", "tab": None, "group": "other",
-        "title": "Deutsch Meistern: a German course that listens back",
-        "kicker": "Personal project \u00b7 language learning",
-        "status": "Working app \u2014 ten levels, runs offline in a browser",
-        "summary": "A ten-level German course, pre-A1 through C2, built as a single page that runs with no "
-                   "server and no account. It speaks each phrase, listens to you say it back, and keeps "
-                   "the streaks, XP and badges that make a person actually return the next day.",
-        "stats": [("10", "levels, pre-A1 to C2"), ("8", "exercise types"),
-                  ("2,801", "lines of source, no dependencies"), ("0", "servers")],
-        "tags": ["Language learning", "Speech recognition", "Spaced practice", "JavaScript"],
+        "title": "Deutsch dhe Shqip: German and Albanian, learned by speaking",
+        "kicker": "alebani · personal project · language learning",
+        "status": "Live on this site — two courses, runs in any browser",
+        "summary": "alebani is a two-language course — German and Albanian, ten CEFR-shaped levels and "
+                   "thirty units each — built as a single page with no server, no account and no build "
+                   "step. It speaks each phrase, listens to you say it back, and colours every word by how "
+                   "close you got. It is published here: henryblair.online/alebani.",
+        "stats": [("2", "languages, 30 units each"), ("10", "levels, pre-A1 to C2"),
+                  ("8", "exercise types"), ("676", "recorded Albanian clips")],
+        "tags": ["Language learning", "Speech recognition", "German", "Albanian", "JavaScript"],
         "page": {"kind": "auto"},
         "hub": {
             "people": ["Henry M. Blair"],
             "lede": "Language apps are good at vocabulary and bad at the mouth. The drills that matter "
-                    "most \u2014 hearing a sentence and producing it out loud \u2014 are the ones most "
-                    "apps skip, because grading speech is harder than grading a tap.",
+                    "most — hearing a sentence and producing it out loud — are the ones most "
+                    "apps skip, because grading speech is harder than grading a tap. And the smaller the "
+                    "language, the thinner the options: there is no serious Albanian course of this kind "
+                    "at all.",
             "question": "Can the speaking half of language practice be built into something that runs "
-                        "entirely in a browser, with no account and nothing sent anywhere?",
+                        "entirely in a browser, with no account and nothing sent anywhere — and can "
+                        "the same engine carry a language the big apps do not teach?",
             "approach": [
-                "<b>Ten levels, roughly one per CEFR band,</b> from the alphabet to fluency, each unit "
-                "carrying its own vocabulary, phrases and grammar note.",
-                "<b>Eight exercise types generated from that one source</b> \u2014 flashcards, "
+                "<b>Two courses from one engine.</b> German and Albanian, ten levels each, roughly one "
+                "per CEFR band, thirty units apiece; a unit is written once as data and the learner "
+                "switches language from the header without losing either set of progress.",
+                "<b>Eight exercise types generated from that one source</b> — flashcards, "
                 "multiple choice, listening, fill-in-the-blank, matching, word order, dialogue and "
-                "speaking \u2014 so adding a unit adds every drill at once.",
-                "<b>It speaks and it listens.</b> Prompts are spoken in German by the browser\u2019s own "
-                "speech synthesis; speaking exercises are graded by its speech recognition.",
+                "speaking — so adding a unit adds every drill at once.",
+                "<b>It speaks and it listens.</b> Prompts are spoken aloud and speaking exercises are "
+                "graded by the browser’s own speech recognition; Albanian, which browsers barely "
+                "voice, ships with 676 pre-generated neural clips instead.",
                 "<b>Pictures where they help, never where they give the answer.</b> Vocabulary can carry "
                 "a small icon on flashcards and speaking cards, and it is deliberately withheld on graded "
                 "questions.",
@@ -2509,12 +2515,29 @@ PROJECTS = [
                 "fourteenth day, not the first.",
             ],
             "sections": [
+                {"id": "open", "title": "It is live", "nav": "Open it",
+                 "blocks": [
+                     {"callout": "<b>Open it at <a href=\"/alebani/\">henryblair.online/alebani</a>.</b> "
+                                 "It loads as plain files from this site and runs in your browser "
+                                 "— nothing to install, nothing to sign in to, and no progress "
+                                 "of yours stored anywhere but that browser."},
+                 ]},
                 {"id": "privacy", "title": "No account, no server", "nav": "Where it runs",
                  "blocks": [
-                     {"prose": "Profiles and progress are kept in the browser\u2019s own storage. There "
-                               "is no backend to sign in to and nothing leaves the machine, which also "
-                               "means progress is per-browser rather than per-person \u2014 the honest "
-                               "trade for not asking anyone to create an account."},
+                     {"prose": "Profiles and progress are kept in the browser’s own storage. There "
+                               "is no backend to sign in to and nothing it stores leaves the machine, "
+                               "which also "
+                               "means progress is per-browser rather than per-person — the honest "
+                               "trade for not asking anyone to create an account. The Progress tab "
+                               "exports a backup file, which is how progress moves between browsers."},
+                     {"prose": "Two things are worth saying plainly, because “no server” is "
+                               "easy to overstate. Speech recognition in most browsers is a cloud "
+                               "service: when you tap the mic, that clip goes to the browser vendor "
+                               "to be transcribed. And where a browser has no voice for the language "
+                               "and the app has no pre-recorded clip, it falls back to an online "
+                               "text-to-speech URL. Everything the app itself keeps — profiles, "
+                               "progress, word history — stays in the browser; the microphone and "
+                               "the voices are the browser’s, on the browser’s own terms."},
                  ]},
             ],
             "sections_after": [
@@ -2522,74 +2545,90 @@ PROJECTS = [
                  "blocks": [
                      {"prose": "Tapping the right word out of four is easy to grade, so that is what "
                                "most apps drill. Hearing a sentence, holding it, and producing it aloud "
-                               "is hard to grade, so it gets skipped \u2014 and it is the part that "
+                               "is hard to grade, so it gets skipped — and it is the part that "
                                "decides whether you can hold a conversation. Every new word here is "
                                "shown, heard, and then said back by the learner before any quizzing "
                                "starts; speaking is front-loaded rather than saved for the end of a unit."},
-                     {"prose": "German prompts are spoken by the browser\u2019s own speech synthesis, with "
-                               "the available voices ranked so the most natural German voice is picked "
-                               "first. Replies go through the browser\u2019s speech recognition; what it "
-                               "heard is compared to the target with a Levenshtein similarity score and "
-                               "aligned word by word, so the feedback names the word that was off instead "
-                               "of returning a single pass or fail."},
-                     {"figure": {"src": "dm-04-speaking-pronunciation-colors.jpg",
+                     {"prose": "Replies go through the browser’s speech recognition; what it heard "
+                               "is compared to the target with a Levenshtein similarity score and aligned "
+                               "word by word, so the feedback names the word that was off instead of "
+                               "returning a single pass or fail."},
+                     {"figure": {"src": "ab-05-speaking-colors.jpg",
                                  "alt": "Pronunciation feedback colouring each word by accuracy",
                                  "caption": "<b>Pronunciation feedback.</b> Each word you said is shaded "
-                                            "by how close it was, with the legend beneath it."}},
+                                            "by how close it was, with what the recogniser heard printed "
+                                            "above and the legend beneath."}},
                      {"table": {
                          "head": ["Similarity to the target", "Shown as", "Reading"],
-                         "rows": [["95\u2013100%", "dark green", "Perfect"],
-                                  ["85\u201395%", "light green", "Good"],
-                                  ["65\u201385%", "yellow", "Fair"],
-                                  ["50\u201365%", "orange", "Poor"],
-                                  ["below 50%", "red", "Very poor"]],
+                         "rows": [["95–100%", "dark green", "Perfect"],
+                                  ["85–95%", "light green", "Good"],
+                                  ["65–85%", "yellow", "Fair"],
+                                  ["50–65%", "orange", "Poor"],
+                                  ["below 50%", "red", "Missed"]],
                          "note": "Browser speech recognition is imperfect, so the pass threshold is set "
                                  "generously and the per-word colours carry the detail. The point is to "
-                                 "turn \u201ctry again\u201d into something you can act on: you can see "
+                                 "turn “try again” into something you can act on: you can see "
                                  "which word to fix."}},
+                 ]},
+                {"id": "twolangs", "title": "Two languages, one engine", "nav": "Two languages",
+                 "blocks": [
+                     {"prose": "German and Albanian are the same course twice: the same ten levels, the "
+                               "same eight drills, the same progress model, each written once as data. "
+                               "The header switches between them and each language keeps its own units, "
+                               "streak-free word history and star ratings, so neither one overwrites the "
+                               "other."},
+                     {"figure": {"src": "ab-02-home-german.jpg",
+                                 "alt": "The German course dashboard with level path, XP, streak and badges",
+                                 "caption": "<b>German.</b> Up next, the level path, the daily goal, the "
+                                            "week’s streak and the badge shelf. Shown with a seeded "
+                                            "demo learner."}},
+                     {"figure": {"src": "ab-03-home-albanian.jpg",
+                                 "alt": "The same dashboard in the Albanian course, in the Albanian flag colours",
+                                 "caption": "<b>Albanian.</b> The same learner, the same furniture, a "
+                                            "separate course — the palette follows the flag so you "
+                                            "always know which language you are in."}},
+                     {"callout": "<b>Albanian is the reason the audio is pre-recorded.</b> Browsers ship "
+                                 "good German voices and almost no Albanian ones, so every Albanian "
+                                 "phrase was generated ahead of time as a neural-voice clip — 676 of "
+                                 "them — and the app plays those first, falling back to a browser "
+                                 "voice only when it has no clip."},
                  ]},
                 {"id": "walkthrough", "title": "What a lesson looks like", "nav": "A lesson",
                  "blocks": [
-                     {"prose": "Each unit is written once as data \u2014 words, phrases, grammar examples, "
-                               "dialogue \u2014 and a small exercise engine turns that into all eight drill "
-                               "types. Adding a unit adds every drill for it, which is what made a "
-                               "thirty-unit curriculum practical to write by hand."},
-                     {"figure": {"src": "dm-03-flashcard-highlighted-word.jpg",
+                     {"prose": "Each unit is written once as data — words, phrases, grammar examples, "
+                               "dialogue — and a small exercise engine turns that into all eight drill "
+                               "types. Adding a unit adds every drill for it, which is what made sixty "
+                               "units across two languages practical to write by hand."},
+                     {"figure": {"src": "ab-04-new-word.jpg",
                                  "alt": "Flashcard with the taught word highlighted in German and English",
                                  "caption": "<b>A new word.</b> The word being taught is highlighted in "
                                             "both languages and the whole phrase is translated beneath, so "
                                             "a beginner is never left wondering what <em>wie</em> means."}},
-                     {"figure": {"src": "dm-05-matching-pairs.jpg",
+                     {"figure": {"src": "ab-06-matching.jpg",
                                  "alt": "Matching exercise pairing German words with English",
-                                 "caption": "<b>Matching.</b> One pair matched, one selected; English "
-                                            "labels kept short so each row reads at a glance."}},
-                     {"figure": {"src": "dm-07-word-order.jpg",
+                                 "caption": "<b>Matching.</b> One pair matched, one selected; tapping the "
+                                            "left-hand word speaks it."}},
+                     {"figure": {"src": "ab-07-word-order.jpg",
                                  "alt": "Word-order exercise built from shuffled chips",
                                  "caption": "<b>Word order.</b> The sentence is built from a shuffled word "
-                                            "bank \u2014 the drill that teaches German word order rather "
-                                            "than vocabulary."}},
-                     {"figure": {"src": "dm-06-correct-answer-feedback.jpg",
-                                 "alt": "Correct-answer banner with the Continue button and owl mascot",
-                                 "caption": "<b>Feedback.</b> Answers never auto-advance: you press "
-                                            "Continue, or the right arrow, so a correction can be read at "
-                                            "your own pace."}},
-                     {"figure": {"src": "dm-08-lesson-results-confetti.jpg",
-                                 "alt": "Lesson results with stars, accuracy, XP and best combo",
+                                            "bank — the drill that teaches word order rather than "
+                                            "vocabulary."}},
+                     {"figure": {"src": "ab-08-fill-blank.jpg",
+                                 "alt": "Fill-in-the-blank exercise with a word bank and the meaning shown",
+                                 "caption": "<b>Fill in the blank.</b> The meaning stays on screen, so the "
+                                            "drill tests the form rather than the memory of a translation."}},
+                     {"figure": {"src": "ab-09-results.jpg",
+                                 "alt": "Lesson results with stars, accuracy, XP, best combo and speaking reps",
                                  "caption": "<b>Results.</b> Stars, accuracy, XP earned, best combo and the "
-                                            "running streak."}},
+                                            "speaking reps that lesson."}},
                  ]},
                 {"id": "profiles", "title": "Profiles, streaks and getting to day fourteen", "nav": "Progress",
                  "blocks": [
-                     {"figure": {"src": "dm-01-sign-in.jpg",
-                                 "alt": "Sign-in screen with learner profiles and an avatar picker",
+                     {"figure": {"src": "ab-01-welcome.jpg",
+                                 "alt": "Sign-in screen with a saved learner and an avatar picker",
                                  "caption": "<b>Sign-in.</b> Learners are local profiles with an avatar, "
-                                            "not accounts \u2014 nothing is registered anywhere."}},
-                     {"figure": {"src": "dm-02-dashboard-level-path.jpg",
-                                 "alt": "Level path with stars, XP, streak and badges",
-                                 "caption": "<b>The path.</b> A winding level path, XP and streak pills, "
-                                            "the badge shelf and a daily speaking review. Shown with a "
-                                            "seeded demo learner."}},
-                     {"prose": "Profiles, XP, streaks and badges live in the browser\u2019s local storage, "
+                                            "not accounts — nothing is registered anywhere."}},
+                     {"prose": "Profiles, XP, streaks and badges live in the browser’s local storage, "
                                "and an in-lesson autosave means a tab closed mid-lesson picks up where it "
                                "left off. The hard problem in teaching yourself a language is the "
                                "fourteenth day, not the first, so the game furniture is there to make "
@@ -2599,20 +2638,24 @@ PROJECTS = [
                  "blocks": [
                      {"callout": "<b>The hearts had to go.</b> I built a lives system, used it, and "
                                  "removed it. Losing lives punishes mistakes, and mistakes are how you "
-                                 "learn a language \u2014 the mechanic was working against the thing the "
+                                 "learn a language — the mechanic was working against the thing the "
                                  "app is for."},
                      {"prose": "The other reversal was the alphabet. Read as bare letters, the synthesised "
                                "German was odd and taught nothing, so every letter became a full phrase "
-                               "\u2014 <em>A wie Apfel</em> \u2014 printed with its English underneath. "
+                               "— <em>A wie Apfel</em> — printed with its English underneath. "
                                "The learner gets a word, not a sound."},
                  ]},
                 {"id": "pitfalls", "title": "Problems I ran into", "nav": "Problems",
                  "blocks": [
                      {"bullets": [
                          "<b>The microphone permission kept re-prompting.</b> A browser treats a page "
-                         "opened from a file as a new origin every time, so the grant never stuck. The fix "
-                         "was a small launcher that serves the folder on localhost; the permission is then "
-                         "asked once and remembered.",
+                         "opened from a file as a new origin every time, so the grant never stuck. "
+                         "Locally the fix was a small launcher that serves the folder on localhost; "
+                         "publishing it here settles it for good, since the site is one https origin and "
+                         "the permission is asked once.",
+                         "<b>Browsers barely speak Albanian.</b> Rather than ship a course that sounds "
+                         "wrong, every Albanian phrase is generated ahead of time with a neural voice and "
+                         "looked up by a hash of its text, so re-running the generator only fills gaps.",
                          "<b>Unreadable text on the matching cards.</b> Buttons inherit a dark default "
                          "colour, which disappears on a dark theme. Explicit colours, and shorter English "
                          "labels, made the pairs readable.",
@@ -2624,20 +2667,22 @@ PROJECTS = [
                  "blocks": [
                      {"prose": "Grading speech is the hard part, and it is also the reason to build the "
                                "thing: the drill nobody ships is the drill I wanted. Imperfect recognition "
-                               "is workable if you are honest about it \u2014 a generous threshold and "
+                               "is workable if you are honest about it — a generous threshold and "
                                "per-word scores beat a harsh verdict from a model that mishears."},
                      {"prose": "The constraints helped. No server and no account forced simple, durable "
                                "choices, and a project with no build step is one I can still open in two "
-                               "years. Building it in conversation with an AI assistant let me iterate on "
-                               "feel \u2014 hover states, colours, pacing \u2014 in minutes, deciding each "
+                               "years — and one that publishes by being copied into a folder. "
+                               "Building it in conversation with an AI assistant let me iterate on feel "
+                               "— hover states, colours, pacing — in minutes, deciding each "
                                "change myself."},
                  ]},
             ],
-            "status_detail": "Working app, used by its author to learn German.",
+            "materials": [{"label": "Open alebani →", "url": "/alebani/"}],
+            "status_detail": "Live at henryblair.online/alebani, and in use by its author in both "
+                             "languages.",
             "next": "Spacing the review of words you have already missed, rather than treating every "
                     "unit as equally due.",
             "sidefoot": "Henry M. Blair",
-            "in_progress": True,
         },
     },
     {

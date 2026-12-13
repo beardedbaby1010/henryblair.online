@@ -1384,12 +1384,18 @@ def normalize_dates(html):
     return "".join(part if (i % 2) else _dates_in_text(part)
                    for i, part in enumerate(_SPLIT.split(html)))
 
+# Self-contained apps that live in the repo but are not site pages. Their
+# HTML is published exactly as its author wrote it, so the passes that
+# rewrite pages - polish, analytics, asset stamping - step around them.
+VERBATIM_DIRS = ("alebani",)
+
 def polish_pages():
     changed = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames
                        if d not in (".git", ".locktrash", ".trash", "_source", "_secrets",
-                                    "_downloadable", "__pycache__", "_to_delete")]
+                                    "_downloadable", "__pycache__", "_to_delete")
+                       and not (dirpath == ROOT and d in VERBATIM_DIRS)]
         for name in filenames:
             if not name.endswith(".html"):
                 continue
@@ -1475,7 +1481,8 @@ def stamp_analytics():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames
                        if d not in (".git", ".trash", ".locktrash", "_source", "_secrets",
-                                    "_downloadable", "__pycache__")]
+                                    "_downloadable", "__pycache__")
+                       and not (dirpath == ROOT and d in VERBATIM_DIRS)]
         for name in filenames:
             if not name.endswith(".html"):
                 continue
@@ -1522,7 +1529,8 @@ def version_assets():
     touched = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames
-                       if d not in (".git", ".trash", "_source", "_secrets", "_downloadable", "__pycache__")]
+                       if d not in (".git", ".trash", "_source", "_secrets", "_downloadable", "__pycache__")
+                       and not (dirpath == ROOT and d in VERBATIM_DIRS)]
         for name in filenames:
             if not name.endswith(".html"):
                 continue
