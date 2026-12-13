@@ -11,7 +11,7 @@
  * at `wrangler dev` without editing this file.
  */
 const Sync = (() => {
-  const BUILT_IN_URL = "";
+  const BUILT_IN_URL = "https://alebani-sync.henrymblair.workers.dev";
   const NAME_RE = /^[a-z0-9][a-z0-9 ._-]{0,23}$/;
   const DEBOUNCE = 4000;      // a lesson ends with several saves in a row
   const REFRESH = 60000;      // don't re-pull on every tab switch
