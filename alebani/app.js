@@ -163,6 +163,7 @@ const App = (() => {
     root().querySelectorAll("[data-unit]").forEach(b => b.onclick = () => Lesson.start(b.dataset.unit));
     const r = $("#resume"); if (r) r.onclick = () => Lesson.resume();
     const rv = $("#review"); if (rv) rv.onclick = () => Lesson.review();
+    const lk = $("#link"); if (lk) lk.onclick = transferLink;
     const ex = $("#export"); if (ex) ex.onclick = exportData;
     const im = $("#import"); if (im) im.onchange = importData;
     const rs = $("#reset"); if (rs) rs.onclick = () => modal({ title: `Reset ${c.name}?`, body: `This clears all ${c.name} progress for ${esc(state.profile.name)}. The other language is untouched.`,
@@ -205,8 +206,48 @@ const App = (() => {
       <div class="card" style="margin-top:18px"><h3>XP — last 14 days</h3><div class="chart">${days.map(d => `<div><i class="${d.xp ? "" : "z"}" style="height:${Math.max(4, d.xp / max * 100)}%" title="${d.xp} XP"></i>${d.d}</div>`).join("")}</div></div>
       <div class="card" style="margin-top:18px"><h3>Mastery by level</h3>${c.levels.map(l => { const pc = levelPct(l, s); return `<div class="lvrow"><span>${esc(l.cefr)} · ${esc(l.title.replace(/^Level \d+ · /, ""))}</span><div class="bar"><i style="width:${pc}%"></i></div><span>${pc}%</span></div>`; }).join("")}</div>
       <div class="card" style="margin-top:18px"><h3>Words to practice</h3>${weak.length ? `<div class="weak">${weak.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="empty">Nothing here yet. Words you miss will show up here.</p>`}</div>
-      <div class="card" style="margin-top:18px"><h3>Your data</h3><p class="empty" style="margin-bottom:14px">Progress lives in this browser only. Export a backup any time, and import it on another browser or computer.</p>
-        <div class="row" style="flex-wrap:wrap"><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>`;
+      <div class="card" style="margin-top:18px"><h3>Your data</h3><p class="empty" style="margin-bottom:14px">Progress lives in this browser only. Copy a transfer link to carry it to another device in one tap, or export a backup file to keep.</p>
+        <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="link">Copy transfer link</button><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>`;
+  }
+
+  /* ---------------- moving progress between devices ----------------
+     Storage is per-origin and per-browser, so a learner who opens the course
+     on a second device starts empty. A transfer link carries the whole
+     backup in the URL fragment: the fragment never reaches a server, so the
+     progress goes from one browser to the other and nowhere else. */
+  const HOME = "https://henryblair.online/alebani/";
+  const packed = () => ({ app: "alebani", version: 1, profile: state.profile, progress: state.prog });
+  const b64enc = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const b64dec = str => new TextDecoder().decode(
+    Uint8Array.from(atob(str.replace(/-/g, "+").replace(/_/g, "/")), ch => ch.charCodeAt(0)));
+
+  function transferLink() {
+    const url = HOME + "#import=" + b64enc(JSON.stringify(packed()));
+    const show = () => modal({ title: "Transfer link",
+      body: `Open this on the other device and ${esc(state.profile.name)}\u2019s progress moves across.<input class="field" style="margin-top:12px" value="${url}" readonly onclick="this.select()">`,
+      actions: [{ label: "Done", cls: "primary" }] });
+    if (navigator.clipboard) navigator.clipboard.writeText(url)
+      .then(() => toast("Transfer link copied \u2014 open it on the other device"), show);
+    else show();
+  }
+
+  function restoreFromLink(code) {
+    let d = null;
+    try { d = JSON.parse(b64dec(decodeURIComponent(code))); } catch (e) { d = null; }
+    if (!d || d.app !== "alebani" || !d.progress || !d.profile) return toast("That transfer link isn\u2019t an alebani backup");
+    const have = Store.profiles().find(x => x.id === d.profile.id);
+    modal({
+      title: have ? "Replace progress?" : "Restore progress here?",
+      body: have
+        ? `This browser already has ${esc(d.profile.name)}. Replace that progress with the link\u2019s (${d.progress.xp} XP)?`
+        : `Add ${esc(d.profile.name)} to this browser with ${d.progress.xp} XP, their streak and their word history?`,
+      actions: [{ label: "Not now" }, { label: have ? "Replace" : "Restore", cls: "primary", fn: () => {
+        if (!have) Store.saveProfiles([...Store.profiles(), d.profile]);
+        localStorage.setItem("ab_prog_" + d.profile.id, JSON.stringify(d.progress));
+        signIn(have || d.profile); toast("Progress restored");
+      } }]
+    });
   }
 
   function exportData() {
@@ -222,8 +263,11 @@ const App = (() => {
   }
 
   function boot() {
+    const moved = location.hash.indexOf("#import=") === 0 ? location.hash.slice(8) : null;
+    if (moved) history.replaceState(null, "", location.pathname + location.search);
     const last = localStorage.getItem("ab_last"), p = Store.profiles().find(x => x.id === last);
     if (p) signIn(p); else go("welcome");
+    if (moved) restoreFromLink(moved);
     document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelector(".scrim")?.remove(); });
     if (location.protocol === "file:") toast("Tip: open via the launcher (localhost) so the microphone permission sticks");
   }
