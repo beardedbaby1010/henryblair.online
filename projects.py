@@ -2522,14 +2522,20 @@ PROJECTS = [
                                  "— nothing to install, nothing to sign in to, and no progress "
                                  "of yours stored anywhere but that browser."},
                  ]},
-                {"id": "privacy", "title": "No account, no server", "nav": "Where it runs",
+                {"id": "privacy", "title": "No accounts, and one very small server", "nav": "Where it runs",
                  "blocks": [
-                     {"prose": "Profiles and progress are kept in the browser’s own storage. There "
-                               "is no backend to sign in to and nothing it stores leaves the machine, "
-                               "which also "
-                               "means progress is per-browser rather than per-person — the honest "
-                               "trade for not asking anyone to create an account. The Progress tab "
-                               "exports a backup file, which is how progress moves between browsers."},
+                     {"prose": "Profiles and progress are kept in the browser’s own storage. There is "
+                               "no account to create, no password, and nothing is collected — the "
+                               "course does not know who you are. The Progress tab exports a backup "
+                               "file, and a transfer link carries a learner to another device by "
+                               "packing the whole backup into a URL fragment, which browsers never "
+                               "send to a server."},
+                     {"prose": "Two people on four devices wanted more than that, so there is now one "
+                               "very small server: a Cloudflare Worker of about 150 lines over a "
+                               "key-value store, holding one document per learner name. It stores "
+                               "progress and nothing else — no email, no password, no analytics "
+                               "— and it is opt-in: the course works untouched with sync switched "
+                               "off."},
                      {"prose": "Two things are worth saying plainly, because “no server” is "
                                "easy to overstate. Speech recognition in most browsers is a cloud "
                                "service: when you tap the mic, that clip goes to the browser vendor "
@@ -2633,6 +2639,32 @@ PROJECTS = [
                                "left off. The hard problem in teaching yourself a language is the "
                                "fourteenth day, not the first, so the game furniture is there to make "
                                "returning cheap."},
+                 ]},
+                {"id": "sync", "title": "Two people, four devices", "nav": "Sync",
+                 "blocks": [
+                     {"prose": "A browser keeps storage per origin and per device, so the obvious "
+                               "second-device problem arrived the moment someone else wanted to learn "
+                               "too: her phone and her laptop were two unrelated learners, and neither "
+                               "could see the other. The answer is a Cloudflare Worker of about 150 "
+                               "lines over a key-value store — one document per learner name, and "
+                               "nothing else in it."},
+                     {"callout": "<b>Every sync is a merge, never an overwrite.</b> The server keeps "
+                                 "the better of each value rather than the newer one: the higher star "
+                                 "rating and accuracy per unit, the higher right and wrong counts per "
+                                 "word, the longer streak, the union of badges, the day-by-day XP "
+                                 "history. Nothing a device knows is dropped, the order devices sync "
+                                 "in stops mattering, and there is no conflict dialog to answer."},
+                     {"prose": "That one property does most of the work. Because merging is "
+                               "order-independent, a device that reads a slightly stale copy merges "
+                               "onto it and pushes the union back, so the store’s eventual "
+                               "consistency is harmless; and because push and pull are the same "
+                               "request — send what you have, receive the union — there is no "
+                               "ordering to get wrong. A device that is offline simply keeps its own "
+                               "copy and tries again on the next save."},
+                     {"prose": "The credential is the learner’s name and nothing else. For two "
+                               "people learning Albanian that is the right trade: a PIN would be more "
+                               "friction than the risk deserves. Every write keeps the previous "
+                               "document for thirty days, which is the real safety net."},
                  ]},
                 {"id": "reversals", "title": "Two decisions I reversed", "nav": "Reversals",
                  "blocks": [

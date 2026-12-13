@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alebani-sync",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-13",
+
+  // Created with:  npx wrangler kv namespace create PROGRESS
+  // Paste the id it prints into "id" below, then: npx wrangler deploy
+  "kv_namespaces": [
+    {
+      "binding": "PROGRESS",
+      "id": "PASTE_THE_KV_NAMESPACE_ID_HERE"
+    }
+  ],
+
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

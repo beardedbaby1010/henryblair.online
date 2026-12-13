@@ -35,7 +35,7 @@ const App = (() => {
         return raw ? { ...b, ...raw, langs: { de: { ...b.langs.de, ...(raw.langs || {}).de }, sq: { ...b.langs.sq, ...(raw.langs || {}).sq } } } : b;
       } catch (e) { return this.blank(); }
     },
-    save() { if (state.profile) localStorage.setItem("ab_prog_" + state.profile.id, JSON.stringify(state.prog)); }
+    save() { if (state.profile) localStorage.setItem("ab_prog_" + state.profile.id, JSON.stringify(state.prog)); Sync.schedule(); }
   };
 
   function toast(msg) {
@@ -109,8 +109,9 @@ const App = (() => {
       ${ps.length ? `<div class="profiles">${ps.map(p => { const pr = Store.load(p.id); return `<button class="tile" data-id="${p.id}"><div class="av">${p.avatar}</div><b>${esc(p.name)}</b><small>${pr.xp} XP · 🔥 ${pr.streak}</small></button>`; }).join("")}</div>` : ""}
       <div class="panel"><input class="field" id="nm" maxlength="20" placeholder="Your name" autocomplete="off" />
         <div class="avs" id="avs">${AVATARS.map((a, i) => `<button data-a="${a}" class="${i ? "" : "on"}">${a}</button>`).join("")}</div>
-        <button class="btn primary lg" id="go" style="width:100%">Start learning</button></div>
-      <p class="fine">No account, no server. Progress is saved in this browser. Use Export in the Progress tab to back it up.</p></div></div>`;
+        <button class="btn primary lg" id="go" style="width:100%">Start learning</button>
+        ${Sync.ready() ? `<button class="btn ghost" id="pull" style="width:100%;margin-top:10px">I already have progress</button>` : ""}</div>
+      <p class="fine">No account and no password. Progress is saved in this browser, and follows you between devices only if you switch sync on.</p></div></div>`;
     root().querySelectorAll(".tile").forEach(b => b.onclick = () => signIn(ps.find(p => p.id === b.dataset.id)));
     root().querySelectorAll("#avs button").forEach(b => b.onclick = () => { av = b.dataset.a; root().querySelectorAll("#avs button").forEach(x => x.classList.toggle("on", x === b)); });
     const create = () => {
@@ -119,11 +120,12 @@ const App = (() => {
       Store.saveProfiles([...Store.profiles(), p]); signIn(p);
     };
     $("#go").onclick = create; $("#nm").addEventListener("keydown", e => { if (e.key === "Enter") create(); });
+    const pull = $("#pull"); if (pull) pull.onclick = () => Sync.restorePrompt();
   }
 
   function signIn(p) {
     state.profile = p; state.prog = Store.load(p.id); localStorage.setItem("ab_last", p.id);
-    Speech.setLanguage(COURSE().lang); go("home");
+    Speech.setLanguage(COURSE().lang); go("home"); Sync.afterSignIn();
   }
   function setLang(l) {
     state.prog.lang = l; Store.save(); Speech.setLanguage(COURSES[l].lang); render();
@@ -163,6 +165,7 @@ const App = (() => {
     root().querySelectorAll("[data-unit]").forEach(b => b.onclick = () => Lesson.start(b.dataset.unit));
     const r = $("#resume"); if (r) r.onclick = () => Lesson.resume();
     const rv = $("#review"); if (rv) rv.onclick = () => Lesson.review();
+    Sync.wire();
     const lk = $("#link"); if (lk) lk.onclick = transferLink;
     const ex = $("#export"); if (ex) ex.onclick = exportData;
     const im = $("#import"); if (im) im.onchange = importData;
@@ -206,8 +209,8 @@ const App = (() => {
       <div class="card" style="margin-top:18px"><h3>XP — last 14 days</h3><div class="chart">${days.map(d => `<div><i class="${d.xp ? "" : "z"}" style="height:${Math.max(4, d.xp / max * 100)}%" title="${d.xp} XP"></i>${d.d}</div>`).join("")}</div></div>
       <div class="card" style="margin-top:18px"><h3>Mastery by level</h3>${c.levels.map(l => { const pc = levelPct(l, s); return `<div class="lvrow"><span>${esc(l.cefr)} · ${esc(l.title.replace(/^Level \d+ · /, ""))}</span><div class="bar"><i style="width:${pc}%"></i></div><span>${pc}%</span></div>`; }).join("")}</div>
       <div class="card" style="margin-top:18px"><h3>Words to practice</h3>${weak.length ? `<div class="weak">${weak.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="empty">Nothing here yet. Words you miss will show up here.</p>`}</div>
-      <div class="card" style="margin-top:18px"><h3>Your data</h3><p class="empty" style="margin-bottom:14px">Progress lives in this browser only. Copy a transfer link to carry it to another device in one tap, or export a backup file to keep.</p>
-        <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="link">Copy transfer link</button><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>`;
+      <div class="card" style="margin-top:18px"><h3>Your data</h3><p class="empty" style="margin-bottom:14px">Copy a transfer link to carry this learner to another device in one tap, or export a backup file to keep.</p>
+        <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="link">Copy transfer link</button><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>${Sync.card()}`;
   }
 
   /* ---------------- moving progress between devices ----------------
@@ -272,5 +275,5 @@ const App = (() => {
     if (location.protocol === "file:") toast("Tip: open via the launcher (localhost) so the microphone permission sticks");
   }
 
-  return { state, $, root, esc, today, toast, confetti, modal, Store, go, render, home, COURSE, L, logActivity, checkBadges, BADGES, boot, flatUnits, ring, weakWords };
+  return { state, $, root, esc, today, toast, confetti, modal, Store, go, render, home, signIn, COURSE, L, logActivity, checkBadges, BADGES, boot, flatUnits, ring, weakWords };
 })();
