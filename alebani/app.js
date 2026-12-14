@@ -65,7 +65,7 @@ const App = (() => {
   const learnedCount = s => Object.values(s.words).filter(w => w.c >= 2 && w.c >= w.w).length;
   const flatUnits = c => c.levels.flatMap(l => l.units.map(u => ({ ...u, levelId: l.id })));
   function nextUnit(c, s) { return flatUnits(c).find(u => !s.units[u.id]) || null; }
-  function levelPct(l, s) { return Math.round(l.units.reduce((a, u) => a + (s.units[u.id] ? (s.units[u.id].stars || 1) / 3 : 0), 0) / l.units.length * 100); }
+  function levelPct(l, s) { return Math.round(l.units.reduce((a, u) => { const r = s.units[u.id]; return a + (r ? (r.tested ? 1 : (r.stars || 1) / 3) : 0); }, 0) / l.units.length * 100); }
   function todayXp() { return (state.prog.history[today()] || {}).xp || 0; }
 
   function logActivity({ xp = 0, reps = 0, lesson = 0 }) {
@@ -127,6 +127,24 @@ const App = (() => {
     state.profile = p; state.prog = Store.load(p.id); localStorage.setItem("ab_last", p.id);
     Speech.setLanguage(COURSE().lang); go("home"); Sync.afterSignIn();
   }
+  /* Offer the whole level first, then the units still outstanding. */
+  function testOutMenu(levelId) {
+    const c = COURSE(), l = c.levels.filter(x => x.id === levelId)[0], s = L();
+    const open = l.units.filter(u => !s.units[u.id]);
+    if (!open.length) return toast("This level is already cleared");
+    const rows = [`<button class="btn primary" data-u="" style="width:100%;margin-bottom:8px">The whole level \u2014 15 questions</button>`]
+      .concat(open.map(u => `<button class="btn" data-u="${u.id}" style="width:100%;margin-bottom:8px">${esc(u.title)} \u2014 10 questions</button>`));
+    modal({
+      title: "Test out",
+      body: `Answer 90% correctly and it counts as cleared \u2014 no XP, no stars. Most questions come from this level; some come from what is behind it.<div style="margin-top:16px">${rows.join("")}</div>`,
+      actions: [{ label: "Cancel" }]
+    });
+    document.querySelectorAll(".scrim [data-u]").forEach(b => b.onclick = () => {
+      const sc = document.querySelector(".scrim"); if (sc) sc.remove();
+      Lesson.testOut(levelId, b.dataset.u || null);
+    });
+  }
+
   function setLang(l) {
     state.prog.lang = l; Store.save(); Speech.setLanguage(COURSES[l].lang); render();
   }
@@ -163,6 +181,7 @@ const App = (() => {
     wireNav();
     root().querySelectorAll("#tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.t; home(); window.scrollTo(0, 0); });
     root().querySelectorAll("[data-unit]").forEach(b => b.onclick = () => Lesson.start(b.dataset.unit));
+    root().querySelectorAll("[data-lvl]").forEach(b => b.onclick = () => testOutMenu(+b.dataset.lvl));
     const r = $("#resume"); if (r) r.onclick = () => Lesson.resume();
     const rv = $("#review"); if (rv) rv.onclick = () => Lesson.review();
     Sync.wire();
@@ -181,10 +200,10 @@ const App = (() => {
     const hero = nu ? `<div class="hero"><div><small>${saved ? "Pick up where you left off" : done ? "Up next" : "Start here"}</small><h2>${esc(nu.title)}</h2><p>${esc(c.levels[nu.levelId].title)} · ${esc(c.levels[nu.levelId].cefr)}</p></div>
         <div class="row">${ring(Math.round(done / total * 100), Math.round(done / total * 100) + "%", 84)}<button class="btn lg" ${saved ? 'id="resume"' : `data-unit="${nu.id}"`}>${saved ? "Resume" : done ? "Continue" : "Begin"}</button></div></div>`
       : `<div class="hero"><div><small>Course complete</small><h2>You finished ${c.name}.</h2><p>Keep it sharp with daily speaking review.</p></div><button class="btn lg" id="review">Review</button></div>`;
-    const levels = c.levels.map(l => `<section class="lvl"><div class="lvl-h"><h2>${esc(l.title.replace(/^Level \d+ · /, ""))}</h2><span class="badge">${esc(l.cefr)}</span><span class="grow"></span><small class="empty">${levelPct(l, s)}%</small><p>${esc(l.subtitle)}</p></div>
+    const levels = c.levels.map(l => `<section class="lvl"><div class="lvl-h"><h2>${esc(l.title.replace(/^Level \d+ · /, ""))}</h2><span class="badge">${esc(l.cefr)}</span><span class="grow"></span><small class="empty">${levelPct(l, s)}%</small>${l.units.every(u => s.units[u.id]) ? "" : `<button class="btn sm" data-lvl="${l.id}">Test out</button>`}<p>${esc(l.subtitle)}</p></div>
       <div class="units">${l.units.map(u => { const r = s.units[u.id], isNext = nu && nu.id === u.id;
         return `<button class="unit ${r ? "done" : ""} ${isNext ? "next" : ""}" data-unit="${u.id}">${r ? '<span class="tick">✓</span>' : ""}<div class="ic">${u.icon}</div><b>${esc(u.title)}</b>
-        <div class="meta"><span>${u.vocab.length} words</span><span class="stars">${[1, 2, 3].map(n => n <= (r ? r.stars : 0) ? "★" : "<s>★</s>").join("")}</span></div></button>`; }).join("")}</div></section>`).join("");
+        <div class="meta"><span>${u.vocab.length} words</span>${r && r.tested ? `<span class="stars tested">tested out</span>` : `<span class="stars">${[1, 2, 3].map(n => n <= (r ? r.stars : 0) ? "★" : "<s>★</s>").join("")}</span>`}</div></button>`; }).join("")}</div></section>`).join("");
     return `<div class="grid2"><div>${Sync.strip()}${hero}${levels}</div><aside class="side">
       <div class="card"><h3>Daily goal</h3><div class="row">${ring(goalPct, todayXp() + "", 88)}<div><div style="font-weight:700">${todayXp() >= p.goal ? "Goal reached 🎉" : `${p.goal - todayXp()} XP to go`}</div>
         <select id="goal" class="field" style="margin:8px 0 0;padding:6px 10px;width:auto">${[20, 50, 100, 150].map(g => `<option value="${g}" ${g === p.goal ? "selected" : ""}>${g} XP / day</option>`).join("")}</select></div></div></div>

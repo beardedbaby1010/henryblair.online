@@ -32,6 +32,50 @@ const Lesson = (() => {
     if (!ex.length) return App.toast("Learn a few words first, then come back to review");
     begin({ mode: "review", unitId: null, levelId: 9, title: "Speaking review" }, ex);
   }
+
+  /* ---------- test out ----------
+     Clears a unit or a whole level without sitting the lessons. It pays no XP
+     and earns no stars: it is permission to move on, not a shortcut to the
+     leaderboard. Pass at 90%, retake whenever with a fresh paper. */
+  const TEST_PASS = 0.9;
+  function testOut(levelId, unitId) {
+    const c = course(), level = c.levels.filter(l => l.id === levelId)[0];
+    if (!level) return;
+    const units = unitId ? level.units.filter(u => u.id === unitId) : level.units;
+    if (!units.length) return;
+    const want = unitId ? 10 : 15;
+    const ex = noAudioFilter(Engine.buildTest(c, level, units, want));
+    if (ex.length < 5) return App.toast("There isn’t enough here to test out of");
+    begin({
+      mode: "test", unitId: unitId || null, levelId,
+      title: (unitId ? units[0].title : level.title.replace(/^Level \d+ · /, "")) + " — test out",
+      testUnits: units.map(u => u.id)
+    }, ex);
+  }
+
+  function finishTest() {
+    document.removeEventListener("keydown", keyHandler); keyHandler = null;
+    const acc = S.total ? S.right / S.total : 0, passed = acc >= TEST_PASS, s = App.L();
+    const cleared = [];
+    if (passed) S.testUnits.forEach(id => {
+      if (!s.units[id]) { s.units[id] = { stars: 0, acc: acc, attempts: 0, tested: true }; cleared.push(id); }
+    });
+    App.checkBadges(); App.Store.save(); clearSave();
+    const sum = S; S = null;
+    if (passed) { Sound.win(); App.confetti(70); } else { Sound.wrong(); }
+    const missed = sum.total - sum.right;
+    root().innerHTML = `<div class="results view"><div class="r-in"><div class="r-emoji">${passed ? "🎯" : "📚"}</div>
+      <div class="h1" style="margin-top:8px">${passed ? "Tested out" : "Not this time"}</div>
+      <p class="sub" style="margin-top:6px">${passed
+        ? (cleared.length ? `${cleared.length} unit${cleared.length === 1 ? "" : "s"} marked as cleared. No XP — you skipped the work, fair is fair.`
+                          : "You already had these.")
+        : `You need ${Math.round(TEST_PASS * 100)}% to skip this. Sit the lessons, or try again with a fresh set of questions.`}</p>
+      <div class="r-grid" style="margin-top:22px"><div class="stat"><small>Score</small><span class="big">${Math.round(acc * 100)}%</span></div>
+        <div class="stat"><small>Missed</small><span class="big">${missed}</span></div></div>
+      <button class="btn primary lg" id="done" style="width:100%">Continue</button></div></div>`;
+    $("#done").onclick = () => { App.state.view = "home"; App.state.tab = "learn"; App.home(); };
+  }
+
   function persist() { try { localStorage.setItem(saveKey(), JSON.stringify(S)); } catch (e) {} }
   function savedFor() {
     try { const r = JSON.parse(localStorage.getItem(saveKey())); return r && r.exercises && r.index < r.exercises.length ? r : null; } catch (e) { return null; }
@@ -263,6 +307,7 @@ const Lesson = (() => {
 
   /* ---------- finish ---------- */
   function finish() {
+    if (S.mode === "test") return finishTest();
     document.removeEventListener("keydown", keyHandler); keyHandler = null;
     const acc = S.total ? S.right / S.total : 1, stars = acc >= .9 ? 3 : acc >= .6 ? 2 : 1, s = App.L();
     if (S.mode === "unit") {
@@ -285,5 +330,5 @@ const Lesson = (() => {
     document.addEventListener("keydown", function h(e) { if (e.key === "Enter" && $("#done")) { document.removeEventListener("keydown", h); $("#done").click(); } });
   }
 
-  return { start, review, resume, savedFor };
+  return { start, review, resume, savedFor, testOut };
 })();

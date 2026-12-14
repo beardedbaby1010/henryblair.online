@@ -78,5 +78,53 @@ const Engine = (() => {
     return shuffle(ex);
   }
 
-  return { buildLesson, buildReview, clean, shuffle, matchLabel };
+
+  /* A test-out paper. Most of it comes from the material being skipped, but a
+     third is drawn from everything before it, weighted towards the units just
+     behind - claiming Level 3 should mean Level 2 is still there. Only graded
+     types: no flashcards, no tips, and no speaking, because failing someone on
+     a misheard word is not a fair way to lock a lesson. */
+  const GRADED = ["listen", "choice", "fill", "order", "match"];
+  const AHEAD_SHARE = 0.7;
+
+  function buildTest(course, level, units, count) {
+    const flat = [];
+    course.levels.forEach(l => l.units.forEach(u => flat.push({ l, u })));
+    const ids = units.map(u => u.id);
+    const firstTarget = flat.findIndex(x => ids.indexOf(x.u.id) >= 0);
+    const before = firstTarget > 0 ? flat.slice(0, firstTarget) : [];
+
+    const cache = new Map();
+    const graded = (l, u) => {
+      if (!cache.has(u.id)) cache.set(u.id, buildLesson(course, l.id, u).filter(e => GRADED.indexOf(e.type) >= 0));
+      return cache.get(u.id);
+    };
+    const key = e => e.type + "|" + (e.answer || (e.pairs || []).map(p => p.t).join(",") || (e.words || []).join(" "));
+
+    const main = [];
+    units.forEach(u => main.push(...graded(level, u)));
+    const picked = sample(main, Math.min(Math.round(count * AHEAD_SHARE), main.length));
+    const seen = new Set(picked.map(key));
+
+    // weighted by position: the unit just before the target is the likeliest
+    const total = (before.length * (before.length + 1)) / 2;
+    const pickEarlier = () => {
+      let r = Math.random() * total;
+      for (let i = 0; i < before.length; i++) { r -= i + 1; if (r <= 0) return before[i]; }
+      return before[before.length - 1];
+    };
+    for (let guard = 0; picked.length < count && before.length && guard < count * 12; guard++) {
+      const x = pickEarlier(), pool = graded(x.l, x.u);
+      if (!pool.length) continue;
+      const e = pool[Math.floor(Math.random() * pool.length)];
+      if (seen.has(key(e))) continue;
+      seen.add(key(e)); picked.push(e);
+    }
+    for (let i = 0; picked.length < count && i < main.length; i++) {
+      if (!seen.has(key(main[i]))) { seen.add(key(main[i])); picked.push(main[i]); }
+    }
+    return shuffle(picked);
+  }
+
+  return { buildLesson, buildReview, buildTest, clean, shuffle, matchLabel };
 })();
