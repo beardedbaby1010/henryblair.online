@@ -185,7 +185,7 @@ const App = (() => {
       <div class="units">${l.units.map(u => { const r = s.units[u.id], isNext = nu && nu.id === u.id;
         return `<button class="unit ${r ? "done" : ""} ${isNext ? "next" : ""}" data-unit="${u.id}">${r ? '<span class="tick">✓</span>' : ""}<div class="ic">${u.icon}</div><b>${esc(u.title)}</b>
         <div class="meta"><span>${u.vocab.length} words</span><span class="stars">${[1, 2, 3].map(n => n <= (r ? r.stars : 0) ? "★" : "<s>★</s>").join("")}</span></div></button>`; }).join("")}</div></section>`).join("");
-    return `<div class="grid2"><div>${hero}${levels}</div><aside class="side">
+    return `<div class="grid2"><div>${Sync.strip()}${hero}${levels}</div><aside class="side">
       <div class="card"><h3>Daily goal</h3><div class="row">${ring(goalPct, todayXp() + "", 88)}<div><div style="font-weight:700">${todayXp() >= p.goal ? "Goal reached 🎉" : `${p.goal - todayXp()} XP to go`}</div>
         <select id="goal" class="field" style="margin:8px 0 0;padding:6px 10px;width:auto">${[20, 50, 100, 150].map(g => `<option value="${g}" ${g === p.goal ? "selected" : ""}>${g} XP / day</option>`).join("")}</select></div></div></div>
       <div class="card"><h3>This week</h3><div class="big">🔥 ${liveStreak()} <span style="font-size:16px;font-weight:600;color:var(--mute)">day streak</span></div><div class="week">${wk.map(w => `<div>${w.d}<i class="${w.on ? "on" : ""}">${w.on ? "✓" : ""}</i></div>`).join("")}</div></div>
@@ -210,7 +210,7 @@ const App = (() => {
       <div class="card" style="margin-top:18px"><h3>Mastery by level</h3>${c.levels.map(l => { const pc = levelPct(l, s); return `<div class="lvrow"><span>${esc(l.cefr)} · ${esc(l.title.replace(/^Level \d+ · /, ""))}</span><div class="bar"><i style="width:${pc}%"></i></div><span>${pc}%</span></div>`; }).join("")}</div>
       <div class="card" style="margin-top:18px"><h3>Words to practice</h3>${weak.length ? `<div class="weak">${weak.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="empty">Nothing here yet. Words you miss will show up here.</p>`}</div>
       <div class="card" style="margin-top:18px"><h3>Your data</h3><p class="empty" style="margin-bottom:14px">Copy a transfer link to carry this learner to another device in one tap, or export a backup file to keep.</p>
-        <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="link">Copy transfer link</button><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>${Sync.card()}`;
+        <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="link">Copy transfer link</button><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>${Sync.card()}${Sync.board()}`;
   }
 
   /* ---------------- moving progress between devices ----------------

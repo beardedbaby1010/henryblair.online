@@ -1,5 +1,7 @@
 /* alebani-sync — the smallest backend that lets one learner use several devices.
  *
+ *   GET  /s/:name   -> a summary of that learner for a friends board: totals,
+ *                      streak and fourteen days of XP, but no word-level data
  *   GET  /p/:name   -> the stored document, or 404 if that name has never synced
  *   PUT  /p/:name   -> merge the posted document into the stored one, store it,
  *                      and return the merged result
@@ -25,6 +27,31 @@ const ALLOWED = [
 ];
 
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+/* What one learner is allowed to see of another: totals, not word lists.
+   Fourteen days of day-by-day XP is enough for "who is ahead this week". */
+function summarize(doc) {
+  const p = doc.progress || {};
+  const history = {};
+  for (const day of Object.keys(p.history || {}).sort().slice(-14)) history[day] = num((p.history[day] || {}).xp);
+  const lang = (l) => {
+    const x = (p.langs || {})[l] || {};
+    return { units: Object.keys(x.units || {}).length, lessons: num(x.lessons), reps: num(x.reps) };
+  };
+  return {
+    name: doc.name,
+    display: (doc.profile || {}).name || doc.name,
+    avatar: (doc.profile || {}).avatar || "",
+    xp: num(p.xp),
+    streak: num(p.streak),
+    bestStreak: num(p.bestStreak),
+    badges: (p.badges || []).length,
+    lastActive: p.lastActive || null,
+    langs: { de: lang("de"), sq: lang("sq") },
+    history,
+    updatedAt: doc.updatedAt || null,
+  };
+}
 const best = (a, b) => Math.max(num(a), num(b));
 const keys = (...objs) => [...new Set(objs.flatMap((o) => Object.keys(o || {})))];
 
@@ -104,10 +131,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     if (url.pathname === "/health") return json({ ok: true }, 200, origin);
 
-    const match = url.pathname.match(/^\/p\/([^/]+)$/);
+    const match = url.pathname.match(/^\/(p|s)\/([^/]+)$/);
     if (!match) return json({ error: "not found" }, 404, origin);
 
-    const name = decodeURIComponent(match[1]).trim().toLowerCase();
+    const summaryOnly = match[1] === "s";
+    const name = decodeURIComponent(match[2]).trim().toLowerCase();
     if (!NAME_RE.test(name)) return json({ error: "bad name" }, 400, origin);
     const key = "p:" + name;
 
@@ -115,8 +143,10 @@ export default {
       if (request.method === "GET") {
         const stored = await env.PROGRESS.get(key, "json");
         if (!stored) return json({ error: "no such learner" }, 404, origin);
-        return json(stored, 200, origin);
+        return json(summaryOnly ? summarize(stored) : stored, 200, origin);
       }
+
+      if (summaryOnly) return json({ error: "method not allowed" }, 405, origin);
 
       if (request.method === "PUT") {
         const text = await request.text();
