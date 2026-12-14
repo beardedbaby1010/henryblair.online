@@ -182,6 +182,7 @@ const App = (() => {
     root().querySelectorAll("#tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.t; home(); window.scrollTo(0, 0); });
     root().querySelectorAll("[data-unit]").forEach(b => b.onclick = () => Lesson.start(b.dataset.unit));
     root().querySelectorAll("[data-lvl]").forEach(b => b.onclick = () => testOutMenu(+b.dataset.lvl));
+    const pt = $("#placetest"); if (pt) pt.onclick = () => Lesson.placement();
     const r = $("#resume"); if (r) r.onclick = () => Lesson.resume();
     const rv = $("#review"); if (rv) rv.onclick = () => Lesson.review();
     Sync.wire();
@@ -191,6 +192,16 @@ const App = (() => {
     const rs = $("#reset"); if (rs) rs.onclick = () => modal({ title: `Reset ${c.name}?`, body: `This clears all ${c.name} progress for ${esc(state.profile.name)}. The other language is untouched.`,
       actions: [{ label: "Cancel" }, { label: "Reset", cls: "primary", fn: () => { state.prog.langs[p.lang] = Store.blankLang(); Store.save(); home(); } }] });
     const gl = $("#goal"); if (gl) gl.onchange = () => { p.goal = +gl.value; Store.save(); home(); };
+  }
+
+  /* Offered until a few units are done, so someone who arrives already
+     speaking the language is not quietly funnelled through the alphabet. */
+  function placeCard(c, s) {
+    if (Object.keys(s.units).length >= 3) return "";
+    return `<div class="card" style="margin:18px 0"><h3>Already know some ${esc(c.name)}?</h3>
+      <p class="empty" style="margin-bottom:14px">Take a short placement test. It works up through the levels and stops where you do,
+      then marks everything below as cleared \u2014 no XP, just the right starting point.</p>
+      <button class="btn primary" id="placetest">Take the placement test</button></div>`;
   }
 
   function learnView(c, s, nu, done, total, saved, goalPct) {
@@ -204,7 +215,7 @@ const App = (() => {
       <div class="units">${l.units.map(u => { const r = s.units[u.id], isNext = nu && nu.id === u.id;
         return `<button class="unit ${r ? "done" : ""} ${isNext ? "next" : ""}" data-unit="${u.id}">${r ? '<span class="tick">✓</span>' : ""}<div class="ic">${u.icon}</div><b>${esc(u.title)}</b>
         <div class="meta"><span>${u.vocab.length} words</span>${r && r.tested ? `<span class="stars tested">tested out</span>` : `<span class="stars">${[1, 2, 3].map(n => n <= (r ? r.stars : 0) ? "★" : "<s>★</s>").join("")}</span>`}</div></button>`; }).join("")}</div></section>`).join("");
-    return `<div class="grid2"><div>${Sync.strip()}${hero}${levels}</div><aside class="side">
+    return `<div class="grid2"><div>${Sync.strip()}${hero}${placeCard(c, s)}${levels}</div><aside class="side">
       <div class="card"><h3>Daily goal</h3><div class="row">${ring(goalPct, todayXp() + "", 88)}<div><div style="font-weight:700">${todayXp() >= p.goal ? "Goal reached 🎉" : `${p.goal - todayXp()} XP to go`}</div>
         <select id="goal" class="field" style="margin:8px 0 0;padding:6px 10px;width:auto">${[20, 50, 100, 150].map(g => `<option value="${g}" ${g === p.goal ? "selected" : ""}>${g} XP / day</option>`).join("")}</select></div></div></div>
       <div class="card"><h3>This week</h3><div class="big">🔥 ${liveStreak()} <span style="font-size:16px;font-weight:600;color:var(--mute)">day streak</span></div><div class="week">${wk.map(w => `<div>${w.d}<i class="${w.on ? "on" : ""}">${w.on ? "✓" : ""}</i></div>`).join("")}</div></div>

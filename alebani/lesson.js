@@ -33,6 +33,62 @@ const Lesson = (() => {
     begin({ mode: "review", unitId: null, levelId: 9, title: "Speaking review" }, ex);
   }
 
+
+  /* ---------- placement ----------
+     Walks the course from Level 0 up, three questions a level, and stops the
+     moment a level is missed. Where it stops is where you start. Like testing
+     out it pays nothing: it only marks what you proved. */
+  const BLOCK_PASS = 2 / 3;
+  function placement() {
+    const c = course();
+    const ex = noAudioFilter(Engine.buildPlacement(c, 3));
+    if (ex.length < 6) return App.toast("There isn’t enough here to place you yet");
+    begin({ mode: "place", unitId: null, levelId: 0, title: c.name + " — placement", byLevel: {} }, ex);
+  }
+  const blockOk = b => !!b && b.t > 0 && b.r >= b.t * BLOCK_PASS;
+
+  function finishPlacement() {
+    document.removeEventListener("keydown", keyHandler); keyHandler = null;
+    const c = course(), s = App.L();
+    let start = 0;
+    for (let i = 0; i < c.levels.length; i++) {
+      if (blockOk(S.byLevel[c.levels[i].id])) start = c.levels[i].id + 1; else break;
+    }
+    const top = c.levels[c.levels.length - 1].id;
+    const landing = Math.min(start, top);
+    const below = c.levels.filter(l => l.id < start);
+    const level = c.levels.filter(l => l.id === landing)[0];
+    const answered = S.total, right = S.right;
+    const acc = answered ? Math.round((right / answered) * 100) : 0;
+    S = null; clearSave();
+    if (start > 0) { Sound.win(); App.confetti(70); }
+
+    const marked = below.reduce((n, l) => n + l.units.length, 0);
+    root().innerHTML = `<div class="results view"><div class="r-in"><div class="r-emoji">🧭</div>
+      <div class="h1" style="margin-top:8px">${start === 0 ? "Start at the beginning"
+        : start > top ? "You placed out of the whole course"
+        : `Start at ${esc(level.title.replace(/^Level \d+ · /, ""))}`}</div>
+      <p class="sub" style="margin-top:6px">${start === 0
+        ? "That is no bad thing — Level 0 is short, and it is the fastest way to the sounds."
+        : start > top
+          ? `All ${marked} units held, so there is nothing left to unlock. The daily speaking review is where you keep it.`
+          : `You held ${start} level${start === 1 ? "" : "s"}, so the ${marked} unit${marked === 1 ? "" : "s"} below ${marked === 1 ? "it" : "them"} can be marked cleared. No XP for those — you skipped the work.`}</p>
+      <div class="r-grid" style="margin-top:22px"><div class="stat"><small>Answered</small><span class="big">${answered}</span></div>
+        <div class="stat"><small>Correct</small><span class="big">${acc}%</span></div></div>
+      ${start > 0 ? `<button class="btn primary lg" id="accept" style="width:100%;margin-bottom:10px">${start > top ? "Mark the course cleared" : `Start at ${esc(level.cefr)} and clear the rest`}</button>` : ""}
+      <button class="btn ${start > 0 ? "ghost" : "primary lg"}" id="scratch" style="width:100%">${start > 0 ? "No thanks, start from the beginning" : "Let’s go"}</button>
+      </div></div>`;
+    const home = () => { App.state.view = "home"; App.state.tab = "learn"; App.home(); };
+    const accept = $("#accept");
+    if (accept) accept.onclick = () => {
+      below.forEach(l => l.units.forEach(u => {
+        if (!s.units[u.id]) s.units[u.id] = { stars: 0, acc: 1, attempts: 0, tested: true };
+      }));
+      App.checkBadges(); App.Store.save(); home();
+    };
+    $("#scratch").onclick = home;
+  }
+
   /* ---------- test out ----------
      Clears a unit or a whole level without sitting the lessons. It pays no XP
      and earns no stars: it is permission to move on, not a shortcut to the
@@ -113,6 +169,11 @@ const Lesson = (() => {
   function go(d) {
     const n = S.index + d; if (n < 0) return;
     if (n >= S.exercises.length) return finish();
+    // a placement test ends at the first level the learner cannot hold
+    if (S.mode === "place" && d > 0) {
+      const from = S.exercises[S.index].pl, to = S.exercises[n].pl;
+      if (from !== to && !blockOk(S.byLevel[from])) return finishPlacement();
+    }
     S.index = n; persist(); show();
   }
   function setBar({ fb, primary, ghost }) {
@@ -154,6 +215,11 @@ const Lesson = (() => {
   function register(ok, key, kind) {
     if (S.scored[S.index]) return false;        // revisiting an exercise never double-counts
     S.scored[S.index] = true; S.total++; App.L().total++;
+    if (S.mode === "place") {
+      const lvl = S.exercises[S.index].pl || 0;
+      const b = S.byLevel[lvl] || (S.byLevel[lvl] = { r: 0, t: 0 });
+      b.t++; if (ok) b.r++;
+    }
     wordStat(key, ok);
     if (ok) {
       S.right++; App.L().right++; S.combo++; S.bestCombo = Math.max(S.bestCombo, S.combo);
@@ -308,6 +374,7 @@ const Lesson = (() => {
   /* ---------- finish ---------- */
   function finish() {
     if (S.mode === "test") return finishTest();
+    if (S.mode === "place") return finishPlacement();
     document.removeEventListener("keydown", keyHandler); keyHandler = null;
     const acc = S.total ? S.right / S.total : 1, stars = acc >= .9 ? 3 : acc >= .6 ? 2 : 1, s = App.L();
     if (S.mode === "unit") {
@@ -330,5 +397,5 @@ const Lesson = (() => {
     document.addEventListener("keydown", function h(e) { if (e.key === "Enter" && $("#done")) { document.removeEventListener("keydown", h); $("#done").click(); } });
   }
 
-  return { start, review, resume, savedFor, testOut };
+  return { start, review, resume, savedFor, testOut, placement };
 })();

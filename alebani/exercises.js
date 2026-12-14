@@ -126,5 +126,21 @@ const Engine = (() => {
     return shuffle(picked);
   }
 
-  return { buildLesson, buildReview, buildTest, clean, shuffle, matchLabel };
+
+  /* A placement paper: a few graded questions from every level, in order, each
+     tagged with the level it came from. The runner walks it from the bottom
+     and stops at the first level the learner cannot hold, so almost nobody
+     answers all thirty. */
+  function buildPlacement(course, perLevel) {
+    perLevel = perLevel || 3;
+    const out = [];
+    course.levels.forEach(l => {
+      const pool = [];
+      l.units.forEach(u => pool.push(...buildLesson(course, l.id, u).filter(e => GRADED.indexOf(e.type) >= 0)));
+      sample(pool, Math.min(perLevel, pool.length)).forEach(e => out.push(Object.assign({}, e, { pl: l.id })));
+    });
+    return out;
+  }
+
+  return { buildLesson, buildReview, buildTest, buildPlacement, clean, shuffle, matchLabel };
 })();
