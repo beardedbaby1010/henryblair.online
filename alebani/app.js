@@ -182,7 +182,7 @@ const App = (() => {
     root().querySelectorAll("#tabs button").forEach(b => b.onclick = () => { state.tab = b.dataset.t; home(); window.scrollTo(0, 0); });
     root().querySelectorAll("[data-unit]").forEach(b => b.onclick = () => Lesson.start(b.dataset.unit));
     root().querySelectorAll("[data-lvl]").forEach(b => b.onclick = () => testOutMenu(+b.dataset.lvl));
-    const pt = $("#placetest"); if (pt) pt.onclick = () => Lesson.placement();
+    root().querySelectorAll("[data-place]").forEach(b => b.onclick = () => Lesson.placement());
     const r = $("#resume"); if (r) r.onclick = () => Lesson.resume();
     const rv = $("#review"); if (rv) rv.onclick = () => Lesson.review();
     Sync.wire();
@@ -199,9 +199,9 @@ const App = (() => {
   function placeCard(c, s) {
     if (Object.keys(s.units).length >= 3) return "";
     return `<div class="card" style="margin:18px 0"><h3>Already know some ${esc(c.name)}?</h3>
-      <p class="empty" style="margin-bottom:14px">Take a short placement test. It works up through the levels and stops where you do,
-      then marks everything below as cleared \u2014 no XP, just the right starting point.</p>
-      <button class="btn primary" id="placetest">Take the placement test</button></div>`;
+      <p class="empty" style="margin-bottom:14px">Take the placement test. Six questions a level, speaking included, working up until you run out of road \u2014
+      then it marks everything below as cleared. No XP, just the right starting point.</p>
+      <button class="btn primary" data-place>Take the placement test</button></div>`;
   }
 
   function learnView(c, s, nu, done, total, saved, goalPct) {
@@ -239,6 +239,8 @@ const App = (() => {
       <div class="card" style="margin-top:18px"><h3>XP — last 14 days</h3><div class="chart">${days.map(d => `<div><i class="${d.xp ? "" : "z"}" style="height:${Math.max(4, d.xp / max * 100)}%" title="${d.xp} XP"></i>${d.d}</div>`).join("")}</div></div>
       <div class="card" style="margin-top:18px"><h3>Mastery by level</h3>${c.levels.map(l => { const pc = levelPct(l, s); return `<div class="lvrow"><span>${esc(l.cefr)} · ${esc(l.title.replace(/^Level \d+ · /, ""))}</span><div class="bar"><i style="width:${pc}%"></i></div><span>${pc}%</span></div>`; }).join("")}</div>
       <div class="card" style="margin-top:18px"><h3>Words to practice</h3>${weak.length ? `<div class="weak">${weak.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : `<p class="empty">Nothing here yet. Words you miss will show up here.</p>`}</div>
+      <div class="card" style="margin-top:18px"><h3>Placement</h3><p class="empty" style="margin-bottom:14px">Sit the placement test whenever you like \u2014 after a summer away, or once a language has clicked. It only ever adds: a unit you have already finished is never overwritten, and it pays no XP.</p>
+        <button class="btn" data-place>Take the placement test</button></div>
       <div class="card" style="margin-top:18px"><h3>Your data</h3><p class="empty" style="margin-bottom:14px">Copy a transfer link to carry this learner to another device in one tap, or export a backup file to keep.</p>
         <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="link">Copy transfer link</button><button class="btn" id="export">Export backup</button><label class="btn">Import backup<input type="file" id="import" accept="application/json" hidden></label><button class="btn ghost" id="reset">Reset ${c.name}</button></div></div>${Sync.card()}${Sync.board()}`;
   }

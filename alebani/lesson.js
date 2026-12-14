@@ -41,7 +41,7 @@ const Lesson = (() => {
   const BLOCK_PASS = 2 / 3;
   function placement() {
     const c = course();
-    const ex = noAudioFilter(Engine.buildPlacement(c, 3));
+    const ex = noAudioFilter(Engine.buildPlacement(c, 4, 2));
     if (ex.length < 6) return App.toast("There isn’t enough here to place you yet");
     begin({ mode: "place", unitId: null, levelId: 0, title: c.name + " — placement", byLevel: {} }, ex);
   }

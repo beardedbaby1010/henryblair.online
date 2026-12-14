@@ -131,13 +131,22 @@ const Engine = (() => {
      tagged with the level it came from. The runner walks it from the bottom
      and stops at the first level the learner cannot hold, so almost nobody
      answers all thirty. */
-  function buildPlacement(course, perLevel) {
-    perLevel = perLevel || 3;
+  function buildPlacement(course, perLevel, speakPerLevel) {
+    perLevel = perLevel || 4;
+    speakPerLevel = speakPerLevel === undefined ? 2 : speakPerLevel;
     const out = [];
     course.levels.forEach(l => {
-      const pool = [];
-      l.units.forEach(u => pool.push(...buildLesson(course, l.id, u).filter(e => GRADED.indexOf(e.type) >= 0)));
-      sample(pool, Math.min(perLevel, pool.length)).forEach(e => out.push(Object.assign({}, e, { pl: l.id })));
+      const pool = [], say = [];
+      l.units.forEach(u => {
+        pool.push(...buildLesson(course, l.id, u).filter(e => GRADED.indexOf(e.type) >= 0));
+        // a placement test that never asks you to speak is not placing you in
+        // this course - produce the phrase where there is one, a word otherwise
+        (u.phrases || []).forEach(p => say.push({ type: "speaking", mode: "produce", t: p.t, en: p.en, prompt: "Say it" }));
+        (u.vocab || []).forEach(v => { const t = clean(v.t); if (t) say.push({ type: "speaking", mode: "produce", t, en: v.en, ipa: v.ipa || null, prompt: "Say it" }); });
+      });
+      const block = sample(pool, Math.min(perLevel, pool.length))
+        .concat(sample(say, Math.min(speakPerLevel, say.length)));
+      shuffle(block).forEach(e => out.push(Object.assign({}, e, { pl: l.id })));
     });
     return out;
   }
