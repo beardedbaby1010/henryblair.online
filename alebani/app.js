@@ -220,6 +220,7 @@ const App = (() => {
         <select id="goal" class="field" style="margin:8px 0 0;padding:6px 10px;width:auto">${[20, 50, 100, 150].map(g => `<option value="${g}" ${g === p.goal ? "selected" : ""}>${g} XP / day</option>`).join("")}</select></div></div></div>
       <div class="card"><h3>This week</h3><div class="big">🔥 ${liveStreak()} <span style="font-size:16px;font-weight:600;color:var(--mute)">day streak</span></div><div class="week">${wk.map(w => `<div>${w.d}<i class="${w.on ? "on" : ""}">${w.on ? "✓" : ""}</i></div>`).join("")}</div></div>
       <div class="card"><h3>Speaking review</h3><p style="color:var(--mute);font-size:14px;margin-bottom:14px">${weak.length ? `${weak.length} words need practice.` : "Quick mixed review of what you've learned."}</p><button class="btn primary" id="review" style="width:100%" ${learnedAny(s) ? "" : "disabled"}>Start review</button></div>
+      <div class="card"><h3>Placement</h3><p class="empty" style="margin-bottom:14px">Know more than this? Sit one test across every level and start where you belong.</p><button class="btn" data-place style="width:100%">Take the placement test</button></div>
       <div class="card"><h3>Badges</h3><div class="badges">${BADGES.map(b => `<div class="bd ${p.badges.includes(b.id) ? "" : "off"}" title="${esc(b.name)} — ${esc(b.desc)}">${b.icon}</div>`).join("")}</div></div></aside></div>`;
   }
   const learnedAny = s => Object.keys(s.words).length >= 4;
