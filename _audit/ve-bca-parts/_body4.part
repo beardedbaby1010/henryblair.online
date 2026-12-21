@@ -1,0 +1,83 @@
+
+<section id="trend" class="sec">
+  <h2>The monthly series <span class="snap">Figures 1&ndash;4</span></h2>
+  <p class="secintro">The window comparisons say the gap narrowed. The monthly series says when &mdash; and the answer is: before the announcement.</p>
+  <p>Monthly initiation was modelled separately by breast-cancer status from January 2023, with segmented log-linear regression weighted by prescription count and an annual Fourier seasonality term, the interruption prespecified at November 2025. Before it, initiation was already rising at <b>31.4% a year among women with breast cancer and 25.1% among women without</b>. Neither cohort showed a significant step at the announcement; both showed significant subsequent acceleration, with no evidence that one accelerated more than the other. The three negative controls &mdash; levothyroxine, atorvastatin and alendronate &mdash; did not show comparable acceleration within either stratum.</p>
+  <figure>
+    <img src="figures/Figure1_monthly.png" alt="Monthly vaginal estrogen initiation per 10,000 women, January 2023 to June 2026, plotted separately for women with and without breast cancer with fitted segmented trends">
+    <figcaption><b>Figure 1.</b> Monthly initiation per 10,000 women in care, by breast-cancer status. The fitted segmented model does not step at the announcement; it bends. Shaded months are post-announcement, open markers April to June 2026.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure3_controls.png" alt="Vaginal estrogen indexed against three negative-control drugs with the fitted segmented trend, separately by breast cancer status">
+    <figcaption><b>Figure 3.</b> Each drug indexed to its own pre-announcement mean at 100. The heavy line is vaginal estrogen with its segmented fit; the dashed line is its pre-announcement trend projected forward. The controls do not accelerate.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure2_departure.png" alt="Departure of each drug from its own projected pre-announcement trend, by breast cancer stratum">
+    <figcaption><b>Figure 2.</b> The same series expressed as departure from each drug's own projection, so zero is on trend. The July 2025 vertical step is an identification artifact.</figcaption>
+  </figure>
+  <h3>Where the estimate stops holding</h3>
+  <p>Moving the assumed break month revealed acceleration that <b>predates</b> November 2025, and extending the observation window attenuated the post-announcement estimate while narrowing its interval. Both are shown rather than buried, because together they set the limit of what this design can claim.</p>
+  <figure>
+    <img src="figures/Figure4_breakmonth.png" alt="Sensitivity of the estimated slope change to the assumed break month and to the length of the analytic window">
+    <figcaption><b>Figure 4.</b> Top: the break month moved from July 2025 to January 2026, window held at 39 months. Bottom: the window extended with the break held at November 2025. The estimate is not anchored to November and does not survive the added months unchanged.</figcaption>
+  </figure>
+  <div class="callout">Two questions have to be separated. <b>Did prescribing increase around the FDA announcement?</b> Yes. <b>Did the announcement cause it?</b> This design cannot say. Rising awareness of GSM, accumulating safety evidence, evolving guidance and greater attention to survivorship quality of life were all already in motion, and the announcement may be as much a reflection of that shift as a contributor to it.</div>
+</section>
+
+<section id="race" class="sec">
+  <h2>Race and ethnicity <span class="snap">Figure 10 &middot; Table 4</span></h2>
+  <p class="secintro">The eligible population resembles the census. The treated population does not, and breast cancer makes no difference to that.</p>
+  <p>White women were overrepresented among initiators and Black and Asian women underrepresented, in both the breast-cancer and no-breast-cancer populations. Among women with breast cancer, Black women were 11.70% of those eligible and 5.90% of those initiating &mdash; <b>about half their proportional representation</b> (ratio 0.50, 0.43&ndash;0.59). Asian women were at about three quarters (0.75, 0.60&ndash;0.94). The figures in women without breast cancer are almost identical (0.53 and 0.76), which is the point: this gap is not specific to breast-cancer prescribing. No comparable disparity appeared by Hispanic or Latino ethnicity.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Race</th><th>Breast cancer: eligible &rarr; initiators</th><th>Ratio</th><th>No breast cancer: eligible &rarr; initiators</th><th>Ratio</th></tr></thead>
+    <tbody>
+      <tr><td>White</td><td class="n">76.53% &rarr; 84.44%</td><td class="n">1.10 (1.08&ndash;1.12)</td><td class="n">72.29% &rarr; 80.67%</td><td class="n">1.12 (1.11&ndash;1.12)</td></tr>
+      <tr class="dn"><td>Black</td><td class="n">11.70% &rarr; 5.90%</td><td class="n">0.50 (0.43&ndash;0.59)</td><td class="n">14.07% &rarr; 7.45%</td><td class="n">0.53 (0.51&ndash;0.55)</td></tr>
+      <tr class="dn"><td>Asian</td><td class="n">4.04% &rarr; 3.04%</td><td class="n">0.75 (0.60&ndash;0.94)</td><td class="n">4.26% &rarr; 3.22%</td><td class="n">0.76 (0.71&ndash;0.80)</td></tr>
+      <tr><td>Other</td><td class="n">7.73% &rarr; 6.62%</td><td class="n">0.86 (0.74&ndash;1.00)</td><td class="n">9.38% &rarr; 8.66%</td><td class="n">0.92 (0.89&ndash;0.96)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tblnote"><b>Table 4.</b> Share of the eligible population against share of initiators, by race and breast-cancer status. The ratio is the second share over the first: 1.00 would mean a group is treated in proportion to its presence in the population in care.</p>
+  <figure>
+    <img src="figures/Figure10_race.png" alt="Initiation rates per 10,000 women and rate ratios against White women, by race and ethnicity, before and after the FDA announcement">
+    <figcaption><b>Figure 10.</b> Initiation rates and rate ratios against White women, in the windows either side of the announcement. The racial gaps are the same shape in both.</figcaption>
+  </figure>
+</section>
+
+<section id="limitations" class="sec">
+  <h2>Limitations</h2>
+  <ul class="lim">
+    <li><b>Records, not patients.</b> The network captures documented diagnoses and prescriptions. Prescriptions filled outside contributing organizations are invisible, and a recorded prescription establishes neither dispensing nor adherence nor response. The prior-care requirement reduces but cannot eliminate misclassifying an established user as a new one.</li>
+    <li><b>Diagnosis codes are a poor proxy for symptoms.</b> Several included codes have causes unrelated to estrogen deficiency, and women with breast cancer are in contact with the health system more often &mdash; so some of the extra documented morbidity may be extra documentation rather than extra morbidity.</li>
+    <li><b>Matching handles only what was measured.</b> Severity, preference, recurrence risk, contraindication and clinician judgement are not in the data, and the matched estimate describes the matched population rather than the whole eligible one.</li>
+    <li><b>Breast cancer is a code, not a chart.</b> An active-disease code does not establish ongoing disease, time since diagnosis was not controlled, receptor status was usually missing, and the prescription-augmented definition buys coverage at the cost of depending on endocrine-therapy history.</li>
+    <li><b>Alternative-therapy accounting is descriptive.</b> Non-prescription treatments are not captured, the rate differences may include overlapping patients, and some query families were refreshed against different network snapshots.</li>
+    <li><b>The time series cannot carry a causal claim.</b> Post-announcement data are limited and immature, different break months and follow-up lengths give different answers, and negative controls cannot absorb everything specific to menopausal care.</li>
+    <li><b>Small-cell masking and multiplicity.</b> Counts of 1&ndash;10 are returned as 10 by the platform, which limited several subgroup and sequential-treatment analyses, and the number of secondary comparisons warrants caution about any isolated significant result.</li>
+  </ul>
+</section>
+
+<section id="references" class="sec">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Baumgart J, Nilsson K, Evers AS, Kallak TK, Poromaa IS. Sexual dysfunction in women on adjuvant endocrine therapy after breast cancer. <i>Menopause</i>. 2013;20(2):162&ndash;168.</li>
+    <li>Crandall CJ, Hovey KM, Andrews CA, et al. Breast cancer, endometrial cancer, and cardiovascular events in participants who used vaginal estrogen in the Women's Health Initiative Observational Study. <i>Menopause</i>. 2018;25(1):11&ndash;20.</li>
+    <li>American College of Obstetricians and Gynecologists. Committee Opinion No. 659: the use of vaginal estrogen in women with a history of estrogen-dependent breast cancer. <i>Obstet Gynecol</i>. 2016;127(3):e93&ndash;e96.</li>
+    <li>The 2020 genitourinary syndrome of menopause position statement of The North American Menopause Society. <i>Menopause</i>. 2020;27(9):976&ndash;992.</li>
+    <li>Runowicz CD, Leach CR, Henry NL, et al. American Cancer Society / American Society of Clinical Oncology breast cancer survivorship care guideline. <i>J Clin Oncol</i>. 2016;34(6):611&ndash;635.</li>
+    <li>Faubion SS, Larkin LC, Stuenkel CA, et al. Management of genitourinary syndrome of menopause in women with or at high risk for breast cancer. <i>Menopause</i>. 2018;25(6):596&ndash;608.</li>
+    <li>Portman DJ, Gass MLS. Genitourinary syndrome of menopause: new terminology for vulvovaginal atrophy. <i>Menopause</i>. 2014;21(10):1063&ndash;1068.</li>
+    <li>Cold S, Cold F, Jensen M-B, et al. Systemic or vaginal hormone therapy after early breast cancer: a Danish observational cohort study. <i>J Natl Cancer Inst</i>. 2022;114(10):1347&ndash;1354.</li>
+  </ol>
+</section>
+
+<section id="about" class="sec">
+  <h2>About the study</h2>
+  <p>Henry M. Blair &middot; Department of Urology, Maimonides Medical Center, Brooklyn, NY. Retrospective, aggregate-level cohort study on the TriNetX US Collaborative Network; counts of 1&ndash;10 are returned by the platform as 10 and reported as &le;10. Approved by the institutional review boards of Maimonides Medical Center and SUNY Downstate Health Sciences University. Each analysis was extracted on a single day while the network held stable.</p>
+  <p>Every count on this page is addressed by the name of the query that produced it in the VE master sheet, read at build time and re-read in your browser when the page loads. Nothing on this page computes a statistic: the ratios and intervals shown are the spreadsheet's and the figures' own. Queries are available as PDF and HTML <a href="/contact/">upon reasonable request</a>.</p>
+  <p class="tblnote">Companion work: <a href="/projects/ve-boxed-warning/">the trend, control drugs, formulation and racial equity of uptake</a> &mdash; the same query tree, asked of the whole population.</p>
+</section>
+
+</main>
+</body>
+</html>

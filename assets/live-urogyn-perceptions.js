@@ -4,6 +4,9 @@
   "use strict";
   var FIELDS = {"any_interest": ["Any fellowship interest", "n (%) [Wilson CI]", "pct", "Tables"], "any_interest_ci": ["Any fellowship interest", "n (%) [Wilson CI]", "ci", "Tables"], "barrier_exposure": ["Barrier: limited exposure", "n (%) [Wilson CI]", "pct", "Tables"], "barrier_other": ["Barrier: prefers another subspecialty", "n (%) [Wilson CI]", "pct", "Tables"], "barrier_scope": ["Barrier: narrowed scope of practice", "n (%) [Wilson CI]", "pct", "Tables"], "exposure_pgy3": ["First meaningful exposure by PGY-3", "n (%) [Wilson CI]", "pct", "Tables"], "faculty_yes": ["URPS fellowship-trained faculty: yes", "n (%) [Wilson CI]", "pct", "Tables"], "has_mentor": ["Has a URPS mentor", "n (%) [Wilson CI]", "pct", "Tables"], "inst_fellowship": ["Institutional URPS fellowship: yes", "n (%) [Wilson CI]", "pct", "Tables"], "no_exposure": ["No meaningful exposure (never)", "n (%) [Wilson CI]", "pct", "Tables"], "not_obgyn": ["URPS should be primarily OBGYN (disagree)", "n (%) [Wilson CI]", "pct", "Tables"], "role_in_uro": ["URPS has a defined role in urology (agree)", "n (%) [Wilson CI]", "pct", "Tables"]};
   var URLS = {"Tables": "https://docs.google.com/spreadsheets/d/16xPztZ5epiIFnTUqqXLcgzYIFHapAgoi_4Qu9n-iddw/gviz/tq?tqx=out:csv&headers=0&sheet=Tables"};
+  var HEADERS = ["Key", "Comparison", "Proportion", "Variable", "Abstract"];
+  var LABEL = "Variable";
+  var COLUMNS = null;
   if (!document.querySelector("[data-q]")) return;
 
   function cells(line) {
@@ -67,15 +70,24 @@
   }
 
   function readTab(txt) {
-      var rows = {}, hdr = null;
+      var rows = {}, hdr = COLUMNS ? COLUMNS.slice() : null, section = null;
       txt.split(/\r?\n/).forEach(function (line) {
         if (!line) return;
-        var f = cells(line), first = (f[0] || "").trim(), d = {}, i;
-        if (first === "Key") { hdr = f.map(function (c) { return (c || "").trim(); }); return; }
+        var f = cells(line), first = (f[0] || "").trim(), d = {}, i, bare = true;
+        if (HEADERS.indexOf(first) > -1) {
+          if (!COLUMNS) hdr = f.map(function (c) { return (c || "").trim(); });
+          section = null; return;
+        }
         if (!hdr || !first) return;
+        for (i = 1; i < f.length; i++) { if ((f[i] || "").trim()) { bare = false; break; } }
+        if (bare) { section = first; return; }   // a sub-heading, not a data row
         for (i = 0; i < hdr.length; i++) d[hdr[i]] = f[i];
-        var v = (d.Variable || "").trim();
+        var v = ((d[LABEL] || "") + "").trim() || first;
         if (v && !(v in rows)) rows[v] = d;
+        if (section && v) {
+          var q = section + " | " + v;
+          if (!(q in rows)) rows[q] = d;
+        }
       });
       return rows;
   }

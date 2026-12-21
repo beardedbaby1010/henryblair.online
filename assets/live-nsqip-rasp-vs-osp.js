@@ -4,6 +4,9 @@
   "use strict";
   var FIELDS = {"osp_anycomp": ["Any complication", "n1 (%1) [Wilson]", "pct", "RASP_vs_OSP"], "osp_readmit": ["30-day readmission", "n1 (%1) [Wilson]", "pct", "RASP_vs_OSP"], "osp_reop": ["Reoperation", "n1 (%1) [Wilson]", "pct", "RASP_vs_OSP"], "osp_transf": ["Transfusion ≤72 h", "n1 (%1) [Wilson]", "pct", "RASP_vs_OSP"], "rasp_anycomp": ["Any complication", "n2 (%2) [Wilson]", "pct", "RASP_vs_OSP"], "rasp_readmit": ["30-day readmission", "n2 (%2) [Wilson]", "pct", "RASP_vs_OSP"], "rasp_reop": ["Reoperation", "n2 (%2) [Wilson]", "pct", "RASP_vs_OSP"], "rasp_transf": ["Transfusion ≤72 h", "n2 (%2) [Wilson]", "pct", "RASP_vs_OSP"], "transf_rr": ["Transfusion ≤72 h", "RR [Katz]", "ratio", "RASP_vs_OSP"], "transf_rr0": ["Transfusion ≤72 h", "RR [Katz]", "ratio0", "RASP_vs_OSP"]};
   var URLS = {"RASP_vs_OSP": "https://docs.google.com/spreadsheets/d/1KdrNMDgCVsNVSlupcDrVzQEY-_1IARLjbSbE2roaLFw/gviz/tq?tqx=out:csv&headers=0&sheet=RASP_vs_OSP"};
+  var HEADERS = ["Key", "Comparison", "Proportion", "Variable", "Abstract"];
+  var LABEL = "Variable";
+  var COLUMNS = null;
   if (!document.querySelector("[data-q]")) return;
 
   function cells(line) {
@@ -67,15 +70,24 @@
   }
 
   function readTab(txt) {
-      var rows = {}, hdr = null;
+      var rows = {}, hdr = COLUMNS ? COLUMNS.slice() : null, section = null;
       txt.split(/\r?\n/).forEach(function (line) {
         if (!line) return;
-        var f = cells(line), first = (f[0] || "").trim(), d = {}, i;
-        if (first === "Key") { hdr = f.map(function (c) { return (c || "").trim(); }); return; }
+        var f = cells(line), first = (f[0] || "").trim(), d = {}, i, bare = true;
+        if (HEADERS.indexOf(first) > -1) {
+          if (!COLUMNS) hdr = f.map(function (c) { return (c || "").trim(); });
+          section = null; return;
+        }
         if (!hdr || !first) return;
+        for (i = 1; i < f.length; i++) { if ((f[i] || "").trim()) { bare = false; break; } }
+        if (bare) { section = first; return; }   // a sub-heading, not a data row
         for (i = 0; i < hdr.length; i++) d[hdr[i]] = f[i];
-        var v = (d.Variable || "").trim();
+        var v = ((d[LABEL] || "") + "").trim() || first;
         if (v && !(v in rows)) rows[v] = d;
+        if (section && v) {
+          var q = section + " | " + v;
+          if (!(q in rows)) rows[q] = d;
+        }
       });
       return rows;
   }

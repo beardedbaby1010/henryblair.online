@@ -1,0 +1,58 @@
+
+<section id="receptor" class="sec">
+  <h2>Receptor status <span class="snap">Figures 5&ndash;6</span></h2>
+  <p class="secintro">The biological argument for caution applies to hormone-sensitive disease. The prescribing does not follow it.</p>
+  <p>Receptor status was taken from Z17.0 (positive) and Z17.1 (negative) recorded before each window, partitioning the cancer cohort exactly into ER+, ER&minus;, ambiguous (both codes) and unrecorded (neither). Because status is poorly documented, a broader prescription-augmented definition was also used: women with no negative code who carried either a Z17.0 or a prescription for tamoxifen, anastrozole, letrozole or exemestane. Comparing ER&minus; with ER+ women revealed no consistent pattern &mdash; the groups initiated at similar rates and grew similarly across windows, under both the code-only and the drug-augmented definitions.</p>
+  <p>Averaged across windows, receptor status was undocumented in about <b>56%</b> of women with breast cancer, and the undocumented group consistently had the <i>highest</i> initiation rates of all. Receptor-specific comparisons therefore describe a selected slice, and the absence of a gradient is not evidence that receptor status does not matter to prescribing.</p>
+  <figure>
+    <img src="figures/Figure6_receptor.png" alt="Three panels: initiation by receptor class, ER-positive against ER-negative rate ratios by window and definition, and the share of women with documented receptor status">
+    <figcaption><b>Figure 6.</b> <b>A.</b> Initiation by receptor class in each window. <b>B.</b> ER-positive against ER-negative, by window and by definition; every interval crosses 1.0. <b>C.</b> The share of eligible women with breast cancer whose receptor status is recorded at all &mdash; roughly a third, unchanged across the study.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure5_receptor_windows.png" alt="Grouped bars of incident and prevalent prescribing rates across four windows by breast cancer and receptor status">
+    <figcaption><b>Figure 5.</b> Incident (A) and prevalent (B) prescribing across the four windows, by breast-cancer and receptor status, with the rate ratio above each pair. The receptor strata track one another; the breast-cancer against no-breast-cancer contrast is the one that separates.</figcaption>
+  </figure>
+</section>
+
+<section id="endocrine" class="sec">
+  <h2>Endocrine therapy and oncologic burden <span class="snap">Table 2</span></h2>
+  <p class="secintro">Aromatase inhibitors suppress peripheral estrogen synthesis almost completely; tamoxifen modulates receptor signalling. That mechanistic difference is the one place a prescribing gradient would be clinically defensible, and a Danish cohort has reported increased recurrence risk confined to the aromatase-inhibitor subgroup.</p>
+  <p>Among women with breast cancer and documented genitourinary diagnoses, initiation rose across every endocrine-therapy group. Women previously exposed to aromatase inhibitors alone initiated less often than women exposed to tamoxifen alone, with a <b>20% gap in the final window</b> (174.9 against 216.1 per 10,000). But the gap was not consistent in the preceding windows (113.4 against 129.3; 116.6 against 118.4; 159.6 against 154.9), and there is no evidence the announcement altered it (&Delta;RR, window 4 against window 2: aromatase inhibitor against tamoxifen 0.82, 95% CI 0.60&ndash;1.13). Women exposed to both agents initiated at rates indistinguishable from tamoxifen alone, which further complicates the reading &mdash; a cumulative prescription history cannot tell current therapy from past.</p>
+  <p>Oncologic treatment burden ran the other way. Women with greater documented burden &mdash; systemic antineoplastic exposure by ATC class, radiation, or nodal metastasis &mdash; initiated vaginal estrogen <b>more</b> often than lower-burden women, by 10&ndash;14%, significant in three of the four windows. The association was stronger under the active-disease code than under the history code.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Oncologic burden</th><th>Low burden</th><th>High burden</th><th>Rate ratio</th></tr></thead>
+    <tbody>
+      <tr><td>Jun&ndash;Oct 2024</td><td class="n">47.8</td><td class="n">54.6</td><td class="n">1.14 (1.05&ndash;1.24)</td></tr>
+      <tr><td>Nov 2024&ndash;Mar 2025</td><td class="n">53.2</td><td class="n">52.7</td><td class="n">0.99 (0.91&ndash;1.08)</td></tr>
+      <tr><td>Jun&ndash;Oct 2025</td><td class="n">70.1</td><td class="n">77.5</td><td class="n">1.11 (1.03&ndash;1.18)</td></tr>
+      <tr><td>Nov 2025&ndash;Mar 2026</td><td class="n">82.4</td><td class="n">90.6</td><td class="n">1.10 (1.03&ndash;1.17)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tblnote"><b>Table 2.</b> Initiation per 10,000 women with breast cancer, by documented oncologic treatment burden. The women who have been treated hardest for their cancer are not the ones being denied treatment for its consequences.</p>
+</section>
+
+<section id="formulation" class="sec">
+  <h2>Vaginal against transdermal <span class="snap">Figure 8 &middot; Table 3</span></h2>
+  <p class="secintro">If the deterrent is systemic estrogen exposure rather than estrogen as such, the two routes should separate &mdash; and they do, by a factor of about five.</p>
+  <p>In the final window, breast cancer was associated with 14% lower vaginal estrogen initiation (RR 0.86, 0.83&ndash;0.89) and <b>77% lower transdermal estradiol initiation</b> (RR 0.23, 0.18&ndash;0.28). Both formulations are prescribed less to women with breast cancer; the relative deficit is roughly five times larger for the systemic one. The predominance of vaginal over transdermal was 3.77-fold greater among women with cancer than among women without &mdash; 44.46 against 11.78.</p>
+  <figure>
+    <img src="figures/Figure8_transdermal.png" alt="Transdermal estrogen initiation per 10,000 women in care across four windows, breast cancer against no breast cancer">
+    <figcaption><b>Figure 8.</b> Transdermal estradiol initiation across the same four windows. Note the vertical scale: the whole figure fits inside the first bar of Figure 7. Unlike vaginal estrogen, this disparity <i>widened</i> across the study &mdash; from RR 0.34 to 0.23 (&Delta;RR 0.67, 0.48&ndash;0.93).</figcaption>
+  </figure>
+  <div class="callout">The substantially lower use of transdermal estradiol should not be read as undertreatment. It has different indications and different oncologic risk, and prescribing that distinguishes local from systemic estrogen is prescribing that is working as professional guidance asks. The divergence between the two routes is the clearest evidence in this study that the distinction is reaching practice &mdash; which makes the residual vaginal-estrogen deficit harder to explain, not easier.</div>
+</section>
+
+<section id="alternatives" class="sec">
+  <h2>Can alternatives explain it? <span class="snap">Figures 13&ndash;14</span></h2>
+  <p class="secintro">The obvious defence is that these women are being treated, just with something else. They are &mdash; a little.</p>
+  <p>Women with breast cancer did initiate the alternatives more often: in the final window they were 39% more likely to start prasterone or ospemifene and almost four times as likely to start vaginal hyaluronate, an ordering that held in all four windows. But a large relative increase in an uncommon therapy is a small absolute number. Across the four windows the excess prescribing of documented alternatives accounted for about <b>6.6% of the mean incident deficit</b> and <b>5.1% of the prevalent deficit</b>.</p>
+  <figure>
+    <img src="figures/Figure14_alternatives_mean.png" alt="Two panels showing the mean rate difference per 10,000 for each treatment class and the residual vaginal estrogen deficit">
+    <figcaption><b>Figure 14.</b> Mean difference per 10,000 women in care, breast cancer minus no breast cancer, for each treatment class. Bars left of zero were prescribed less to women with breast cancer. The residual deficit is what remains of the vaginal-estrogen gap once every documented alternative is credited against it.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure13_alternatives_windows.png" alt="The same decomposition shown separately for each of the four windows, incident and prevalent">
+    <figcaption><b>Figure 13.</b> The same decomposition window by window. The offset never exceeds 8%.</figcaption>
+  </figure>
+  <p>This is a statement about documented prescribing, not about whether symptoms were addressed. Over-the-counter moisturisers and lubricants are not captured by the network at all, the treatments are not therapeutically interchangeable, and a woman may receive more than one. The finding is that the vaginal-estrogen deficit is not accompanied by a comparable increase in documented alternatives &mdash; not that no alternative treatment occurred.</p>
+</section>

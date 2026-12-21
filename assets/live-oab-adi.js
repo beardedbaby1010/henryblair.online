@@ -4,6 +4,9 @@
   "use strict";
   var FIELDS = {"accomp_adv": ["Accompanied to visit", "Group Values", "adv_pct", "1"], "accomp_dis": ["Accompanied to visit", "Group Values", "dis_pct", "1"], "accomp_p": ["Accompanied to visit", "p-value", "p", "1"], "cost_adv": ["Cost ($), median (IQR)", "Group Values", "adv_n", "1"], "cost_dis": ["Cost ($), median (IQR)", "Group Values", "dis_n", "1"], "cost_p": ["Cost ($), median (IQR)", "p-value", "p", "1"], "time_adv": ["Trip duration (min), median (IQR)", "Group Values", "adv_n", "1"], "time_dis": ["Trip duration (min), median (IQR)", "Group Values", "dis_n", "1"], "time_p": ["Trip duration (min), median (IQR)", "p-value", "p", "1"], "transit_adv": ["Public transit", "Group Values", "adv_pct", "1"], "transit_dis": ["Public transit", "Group Values", "dis_pct", "1"], "transit_p": ["Public transit", "p-value", "p", "1"], "urge_adv": ["Urinary urge frequency", "Group Values", "adv_pct", "1"], "urge_dis": ["Urinary urge frequency", "Group Values", "dis_pct", "1"], "urge_p": ["Urinary urge frequency", "p-value", "p", "1"], "video_adv": ["Willing to do a video visit", "Group Values", "adv_pct", "1"], "video_dis": ["Willing to do a video visit", "Group Values", "dis_pct", "1"]};
   var URLS = {"1": "https://docs.google.com/spreadsheets/d/1nVRKNIr4aPuSjBQUDhQfK3-7XajJ-Ni0irVtXjmSG1U/gviz/tq?tqx=out:csv&headers=0&sheet=1"};
+  var HEADERS = ["Key", "Comparison", "Proportion", "Variable", "Abstract"];
+  var LABEL = "Variable";
+  var COLUMNS = null;
   if (!document.querySelector("[data-q]")) return;
 
   function cells(line) {
@@ -67,15 +70,24 @@
   }
 
   function readTab(txt) {
-      var rows = {}, hdr = null;
+      var rows = {}, hdr = COLUMNS ? COLUMNS.slice() : null, section = null;
       txt.split(/\r?\n/).forEach(function (line) {
         if (!line) return;
-        var f = cells(line), first = (f[0] || "").trim(), d = {}, i;
-        if (first === "Key") { hdr = f.map(function (c) { return (c || "").trim(); }); return; }
+        var f = cells(line), first = (f[0] || "").trim(), d = {}, i, bare = true;
+        if (HEADERS.indexOf(first) > -1) {
+          if (!COLUMNS) hdr = f.map(function (c) { return (c || "").trim(); });
+          section = null; return;
+        }
         if (!hdr || !first) return;
+        for (i = 1; i < f.length; i++) { if ((f[i] || "").trim()) { bare = false; break; } }
+        if (bare) { section = first; return; }   // a sub-heading, not a data row
         for (i = 0; i < hdr.length; i++) d[hdr[i]] = f[i];
-        var v = (d.Variable || "").trim();
+        var v = ((d[LABEL] || "") + "").trim() || first;
         if (v && !(v in rows)) rows[v] = d;
+        if (section && v) {
+          var q = section + " | " + v;
+          if (!(q in rows)) rows[q] = d;
+        }
       });
       return rows;
   }

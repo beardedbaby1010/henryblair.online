@@ -4,6 +4,9 @@
   "use strict";
   var FIELDS = {"scp_anycomp": ["Any complication", "n2 (%2) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "scp_los": ["LOS >1 day", "n2 (%2) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "scp_reop": ["Reoperation", "n2 (%2) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "scp_serious": ["Serious complication", "n2 (%2) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "scp_uti": ["30-day UTI (primary outcome)", "n2 (%2) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "sslf_anycomp": ["Any complication", "n1 (%1) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "sslf_los": ["LOS >1 day", "n1 (%1) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "sslf_reop": ["Reoperation", "n1 (%1) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "sslf_serious": ["Serious complication", "n1 (%1) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "sslf_uti": ["30-day UTI (primary outcome)", "n1 (%1) [Wilson]", "pct", "Robotic_SCP_vs_SSLF"], "uti_rr": ["30-day UTI (primary outcome)", "RR [Katz]", "ratio", "Robotic_SCP_vs_SSLF"], "uti_rr0": ["30-day UTI (primary outcome)", "RR [Katz]", "ratio0", "Robotic_SCP_vs_SSLF"]};
   var URLS = {"Robotic_SCP_vs_SSLF": "https://docs.google.com/spreadsheets/d/1Re7gvVzqrXyWpZoKJgVTM_uNLtR5ZTXY9_ajyErSQaM/gviz/tq?tqx=out:csv&headers=0&sheet=Robotic_SCP_vs_SSLF"};
+  var HEADERS = ["Key", "Comparison", "Proportion", "Variable", "Abstract"];
+  var LABEL = "Variable";
+  var COLUMNS = null;
   if (!document.querySelector("[data-q]")) return;
 
   function cells(line) {
@@ -67,15 +70,24 @@
   }
 
   function readTab(txt) {
-      var rows = {}, hdr = null;
+      var rows = {}, hdr = COLUMNS ? COLUMNS.slice() : null, section = null;
       txt.split(/\r?\n/).forEach(function (line) {
         if (!line) return;
-        var f = cells(line), first = (f[0] || "").trim(), d = {}, i;
-        if (first === "Key") { hdr = f.map(function (c) { return (c || "").trim(); }); return; }
+        var f = cells(line), first = (f[0] || "").trim(), d = {}, i, bare = true;
+        if (HEADERS.indexOf(first) > -1) {
+          if (!COLUMNS) hdr = f.map(function (c) { return (c || "").trim(); });
+          section = null; return;
+        }
         if (!hdr || !first) return;
+        for (i = 1; i < f.length; i++) { if ((f[i] || "").trim()) { bare = false; break; } }
+        if (bare) { section = first; return; }   // a sub-heading, not a data row
         for (i = 0; i < hdr.length; i++) d[hdr[i]] = f[i];
-        var v = (d.Variable || "").trim();
+        var v = ((d[LABEL] || "") + "").trim() || first;
         if (v && !(v in rows)) rows[v] = d;
+        if (section && v) {
+          var q = section + " | " + v;
+          if (!(q in rows)) rows[q] = d;
+        }
       });
       return rows;
   }

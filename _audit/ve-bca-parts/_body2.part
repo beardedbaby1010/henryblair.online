@@ -1,0 +1,57 @@
+
+<section id="derivation" class="sec">
+  <h2>Cohort derivation <span class="snap">Figure 11</span></h2>
+  <p class="secintro">The cohort is reached from the network one criterion at a time. Each band is a question the query tree answers.</p>
+  <figure>
+    <img src="figures/Figure11_derivation.png" alt="Cohort and query derivation: four bands running from the monthly trend to the analyses that explain the gap">
+    <figcaption><b>Figure 11.</b> Cohort and query derivation. Dark boxes are cohorts, solid colour marks the query families run against them, and outlined boxes are the quantities each family produces. Every count in the spine is addressed by its query name in the VE master sheet, never typed in.</figcaption>
+  </figure>
+</section>
+
+<section id="windows" class="sec">
+  <h2>The four windows <span class="snap">Figure 7 &middot; Table 1</span></h2>
+  <p class="secintro">Roughly six million women were eligible in each window, including nearly half a million with breast cancer. Initiation rose by more than half in the overall population across the two years. In every window, women with breast cancer initiated vaginal estrogen less often than women without.</p>
+  <figure>
+    <img src="figures/Figure7_windows.png" alt="Vaginal estrogen initiation per 10,000 women in care across four windows, breast cancer against no breast cancer, with rate ratios">
+    <figcaption><b>Figure 7.</b> Initiation per 10,000 women in care, by breast-cancer status, in each five-month window. The rate ratio moves from 0.79 to 0.86 across two years; both groups rise, and the breast-cancer group rises from a lower base.</figcaption>
+  </figure>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Window</th><th>Women in care</th><th>Initiators</th><th>Breast cancer, in care</th><th>Breast cancer, initiators</th><th>No breast cancer, in care</th><th>No breast cancer, initiators</th></tr></thead>
+    <tbody>
+      <tr><td>Jun&ndash;Oct 2024</td><td class="n"><span data-q="all_den_24j">5,474,512</span></td><td class="n"><span data-q="all_num_24j">34,251</span></td><td class="n"><span data-q="bc_den_24j">448,767</span></td><td class="n"><span data-q="bc_num_24j">2,247</span></td><td class="n"><span data-q="nb_den_24j">5,025,745</span></td><td class="n"><span data-q="nb_num_24j">32,004</span></td></tr>
+      <tr><td>Nov 2024&ndash;Mar 2025</td><td class="n"><span data-q="all_den_24n">5,445,308</span></td><td class="n"><span data-q="all_num_24n">36,249</span></td><td class="n"><span data-q="bc_den_24n">447,701</span></td><td class="n"><span data-q="bc_num_24n">2,373</span></td><td class="n"><span data-q="nb_den_24n">4,997,607</span></td><td class="n"><span data-q="nb_num_24n">33,876</span></td></tr>
+      <tr><td>Jun&ndash;Oct 2025</td><td class="n"><span data-q="all_den_25j">5,573,568</span></td><td class="n"><span data-q="all_num_25j">47,782</span></td><td class="n"><span data-q="bc_den_25j">467,072</span></td><td class="n"><span data-q="bc_num_25j">3,399</span></td><td class="n"><span data-q="nb_den_25j">5,106,496</span></td><td class="n"><span data-q="nb_num_25j">44,383</span></td></tr>
+      <tr class="up"><td>Nov 2025&ndash;Mar 2026</td><td class="n"><span data-q="all_den_25n">5,393,573</span></td><td class="n"><span data-q="all_num_25n">52,841</span></td><td class="n"><span data-q="bc_den_25n">459,271</span></td><td class="n"><span data-q="bc_num_25n">3,922</span></td><td class="n"><span data-q="nb_den_25n">4,934,302</span></td><td class="n"><span data-q="nb_num_25n">48,919</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tblnote"><b>Table 1.</b> Incident initiators over in-care denominators, by window. Every cell is read live from the <em>BCa</em> tab of the VE master sheet by the name of the query that produced it, baked in at build and re-read when this page loads &mdash; so the table is right a minute after the workbook changes. The rates and ratios drawn from these counts are in Figure 7. Women initiating vaginal estrogen with breast cancer were about seven years older than those without.</p>
+  <p>Prescribing grew faster, proportionally, in the breast-cancer cohort, narrowing the relative disparity from roughly 21% to 14%. The greatest narrowing happened <i>before</i> the FDA announcement, and the difference in growth across the announcement window itself was not statistically significant. Convergence was more pronounced when breast cancer was defined by C50 than by Z85.3 alone &mdash; active disease behaving differently from a history code, as the design anticipated.</p>
+</section>
+
+<section id="burden" class="sec">
+  <h2>Symptom burden <span class="snap">Figure 9</span></h2>
+  <p class="secintro">The disparity would be unremarkable if these women had less to treat. They have more.</p>
+  <p>Among all eligible women, postmenopausal atrophic vaginitis was documented roughly 70% more often in women with breast cancer, and bilateral oophorectomy about three times as often &mdash; reflecting both risk-reducing surgery and therapeutic ovarian ablation. Urinary tract infection, dysuria, frequency and urgency were all more common. The differences persisted after restricting to women who actually initiated vaginal estrogen, who additionally showed greater exposure to urinary antimicrobials and bladder medications. And in condition-specific analysis, women carrying a documented diagnosis of postmenopausal atrophic vaginitis &mdash; a condition for which vaginal estrogen is the established treatment &mdash; were about <b>half as likely to initiate it if they also had breast cancer</b>.</p>
+  <figure>
+    <img src="figures/Figure9_burden.png" alt="Forest plot: documented genitourinary burden ratio and code-restricted initiation ratio for each condition, breast cancer against no breast cancer">
+    <figcaption><b>Figure 9.</b> Each row is a documented condition. The filled marker is the prevalence ratio of that condition among eligible women; the open marker is the rate ratio of vaginal-estrogen initiation among the women carrying it. Burden sits right of 1.0; initiation sits left of it. The two columns on the right give both numbers.</figcaption>
+  </figure>
+</section>
+
+<section id="matching" class="sec">
+  <h2>Restriction and matching <span class="snap">Figure 12</span></h2>
+  <p class="secintro">Two objections to the headline comparison are that these women differ in what they have, and in everything else about them. Both were tested, and they pull in opposite directions.</p>
+  <p>Restricting eligibility to women with a documented vulvovaginal diagnosis before the window &mdash; N95.2, N90, N94.1 or N89.8, codes for which vaginal estrogen is a reasonable response &mdash; moved the disparity toward 1.00 but did not remove it. Propensity matching those women 1:1 on 21&ndash;22 covariates (age, genitourinary and menopausal diagnoses, urinary morbidity, comorbidities and medication exposure; maximum standardised difference after matching 0.054) moved it back past where it started. Across all four windows, matched women with breast cancer were <b>16&ndash;29% less likely</b> to initiate vaginal estrogen than matched women without, despite balance on everything measured.</p>
+  <figure>
+    <img src="figures/Figure12_matching.png" alt="Rate ratios for breast cancer against no breast cancer in each window, under three analytic cohorts: all eligible, vulvovaginal-code restricted, and propensity matched">
+    <figcaption><b>Figure 12.</b> The same comparison under three cohorts, in each window. Restriction moves the disparity toward 1.00; matching moves it back past where it was unrestricted. The matched estimate narrows over time too &mdash; initiation rose about 48% among matched women with breast cancer against 27% among matched women without &mdash; so the convergence is growth in the numerator, not decline in the comparison group.</figcaption>
+  </figure>
+  <div class="callout">Matching cannot account for symptom severity, patient preference, contraindication, or a clinician's reading of oncologic risk. These findings identify a treatment gap; they do not establish that therapy was withheld inappropriately.</div>
+</section>
+
+<section id="absolute" class="sec">
+  <h2>Relative against absolute</h2>
+  <p class="secintro">The two scales disagree about whether anything improved, and both are correct.</p>
+  <p>Incident initiation rose in both cohorts by almost exactly the same absolute amount &mdash; 35.3 per 10,000 among women with breast cancer, 35.5 among women without. Because the breast-cancer cohort started lower, an equal absolute gain is a larger proportional gain, which is what the rate ratio and its change (&Delta;RR 1.10, 95% CI 1.05&ndash;1.16) record. On the absolute scale nothing moved at all: the risk difference was 13.6, 14.8, 14.1 and 13.7 per 10,000 across the four windows.</p>
+  <div class="callout"><b>Per 10,000 eligible women, the number with breast cancer who did not start vaginal estrogen was the same at the end of the study as at the beginning.</b> Reporting only the risk ratio would suggest the gap was closing. On the scale that counts women, it was not.</div>
+</section>

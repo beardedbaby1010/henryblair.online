@@ -4,6 +4,9 @@
   "use strict";
   var FIELDS = {"old_anycomp": ["Any complication", "n2 (%2) [Wilson]", "pct", "Age75_vs_younger"], "old_anycomp_rr": ["Any complication", "RR [Katz]", "ratio", "Age75_vs_younger"], "old_nonhome": ["Non-home discharge", "n2 (%2) [Wilson]", "pct", "Age75_vs_younger"], "old_serious": ["Serious complication", "n2 (%2) [Wilson]", "pct", "Age75_vs_younger"], "old_transf": ["Transfusion ≤72 h", "n2 (%2) [Wilson]", "pct", "Age75_vs_younger"], "young_anycomp": ["Any complication", "n1 (%1) [Wilson]", "pct", "Age75_vs_younger"], "young_nonhome": ["Non-home discharge", "n1 (%1) [Wilson]", "pct", "Age75_vs_younger"], "young_serious": ["Serious complication", "n1 (%1) [Wilson]", "pct", "Age75_vs_younger"], "young_transf": ["Transfusion ≤72 h", "n1 (%1) [Wilson]", "pct", "Age75_vs_younger"]};
   var URLS = {"Age75_vs_younger": "https://docs.google.com/spreadsheets/d/1Ky767miyoMNHrKN37X4s-ZuYM6zLomAwvLAr_ogQ6OQ/gviz/tq?tqx=out:csv&headers=0&sheet=Age75_vs_younger"};
+  var HEADERS = ["Key", "Comparison", "Proportion", "Variable", "Abstract"];
+  var LABEL = "Variable";
+  var COLUMNS = null;
   if (!document.querySelector("[data-q]")) return;
 
   function cells(line) {
@@ -67,15 +70,24 @@
   }
 
   function readTab(txt) {
-      var rows = {}, hdr = null;
+      var rows = {}, hdr = COLUMNS ? COLUMNS.slice() : null, section = null;
       txt.split(/\r?\n/).forEach(function (line) {
         if (!line) return;
-        var f = cells(line), first = (f[0] || "").trim(), d = {}, i;
-        if (first === "Key") { hdr = f.map(function (c) { return (c || "").trim(); }); return; }
+        var f = cells(line), first = (f[0] || "").trim(), d = {}, i, bare = true;
+        if (HEADERS.indexOf(first) > -1) {
+          if (!COLUMNS) hdr = f.map(function (c) { return (c || "").trim(); });
+          section = null; return;
+        }
         if (!hdr || !first) return;
+        for (i = 1; i < f.length; i++) { if ((f[i] || "").trim()) { bare = false; break; } }
+        if (bare) { section = first; return; }   // a sub-heading, not a data row
         for (i = 0; i < hdr.length; i++) d[hdr[i]] = f[i];
-        var v = (d.Variable || "").trim();
+        var v = ((d[LABEL] || "") + "").trim() || first;
         if (v && !(v in rows)) rows[v] = d;
+        if (section && v) {
+          var q = section + " | " + v;
+          if (!(q in rows)) rows[q] = d;
+        }
       });
       return rows;
   }

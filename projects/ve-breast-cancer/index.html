@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta property="og:site_name" content="Henry M. Blair">
+<meta property="og:url" content="https://henryblair.online/projects/ve-breast-cancer/">
+<meta property="og:image" content="https://henryblair.online/assets/og-image.png?v=fd726d5657">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Henry M. Blair — urology, quality-of-care research">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overburdened and Underserved">
+<title>Overburdened and Underserved — project hub</title>
+<meta name="description" content="Women with breast cancer carry more documented genitourinary morbidity than women without, and receive vaginal estrogen less often — four five-month TriNetX windows, diagnosis restriction, propensity matching and an interrupted time series.">
+<link rel="stylesheet" href="/assets/site.css?v=b80fe7e06d">
+<link rel="stylesheet" href="/assets/project.css?v=f44345629e">
+<style>.hub .sub{display:inline-block;font-size:.78em;color:#6b7280;font-weight:400;letter-spacing:.01em}</style>
+</head>
+<body>
+
+<!--SITENAV-->
+<a class="sb-badge" href="/" aria-label="Henry M. Blair — home"><img src="/assets/headshot-badge.png?v=3bcc1f9524" alt="" width="320" height="320"></a>
+<div class="sitebar">
+  <a class="sb-brand" href="/">Henry M. Blair</a>
+  <nav class="sb-tabs"><a href="/about/">About Me</a><a href="/contact/">Contact Me</a><a href="/resume/">Resume</a><a href="/">Research Portfolio</a><a href="/abstracts/">Abstracts</a><a href="/earlier/">Earlier Work</a><a href="/other/">Other</a></nav>
+  <nav class="sb-tabs sb-right"><div class="sb-menu"><button type="button" class="sb-menubtn" aria-expanded="false" aria-haspopup="true" aria-current="page">Projects<span class="sb-caret" aria-hidden="true"></span></button><div class="sb-menupanel" role="menu" hidden><a role="menuitem" href="/projects/adt-initiation/">ADT Initiation</a><a role="menuitem" href="/projects/ve-boxed-warning/">Vaginal Estrogen</a><a role="menuitem" href="/projects/ve-breast-cancer/" aria-current="page">VE after Breast Cancer</a><a role="menuitem" href="/projects/nsqip-opioids/">Opioids at Discharge</a><a role="menuitem" href="/projects/nsqip-bph-bleeding/">BPH Bleeding</a><a role="menuitem" href="/projects/nsqip-same-day-discharge/">Same-Day Discharge</a><a role="menuitem" href="/projects/nsqip-rasp-vs-osp/">RASP vs OSP</a><a role="menuitem" href="/projects/nsqip-rasp-elderly/">RASP in the Elderly</a><a role="menuitem" href="/projects/nsqip-colpopexy/">Sacrocolpopexy vs SSLF</a><a role="menuitem" href="/projects/oab-pvr/">PVR Self-Estimation</a><a role="menuitem" href="/projects/oab-adi/">Deprivation & Access</a><a role="menuitem" href="/projects/nocturia-goals/">Nocturia Goals</a><a role="menuitem" href="/projects/urogyn-perceptions/">Urogyn Survey</a><a role="menuitem" href="/projects/aua-core-videos/">AUA Core Videos</a><a role="menuitem" href="/projects/maude-sealing-devices/">MAUDE Device Safety</a></div></div><a href="/in-preparation/">In Preparation</a></nav>
+</div>
+<span class="sb-fade" aria-hidden="true"></span>
+<script>(function(){function c(){var b=document.querySelector('.sitebar');if(!b)return;var f=document.querySelector('.sb-fade');var over=b.scrollWidth>b.clientWidth+1;if(f)f.style.display=over?'':'none';var a=b.querySelector('[aria-current=\'page\']');if(!a||!over)return;var x=a.offsetLeft-(b.clientWidth-a.offsetWidth)/2;b.scrollLeft=Math.max(0,Math.min(x,b.scrollWidth-b.clientWidth));}c();if(document.readyState!=='complete'){window.addEventListener('load',c);}window.addEventListener('resize',c);})();</script>
+<script>(function(){var m=document.querySelector('.sb-menu');if(!m)return;var b=m.querySelector('.sb-menubtn'),p=m.querySelector('.sb-menupanel');if(!b||!p)return;function place(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+2)+'px';var w=p.offsetWidth||220,l=Math.min(r.left,window.innerWidth-w-8);p.style.left=Math.max(8,l)+'px';}function open(){p.hidden=false;b.setAttribute('aria-expanded','true');m.classList.add('on');place();var a=p.querySelector('[aria-current=\'page\']');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}function shut(){p.hidden=true;b.setAttribute('aria-expanded','false');m.classList.remove('on');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?open():shut();});document.addEventListener('click',function(e){if(!m.contains(e.target))shut();});document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});var bar=document.querySelector('.sitebar');if(bar)bar.addEventListener('scroll',shut,{passive:true});window.addEventListener('resize',function(){if(!p.hidden)place();});p.addEventListener('click',function(e){if(e.target.tagName==='A')shut();});})();</script>
+<!--/SITENAV-->
+
+<header class="hubbar">
+  <div class="ht">Overburdened and Underserved <span>&middot; vaginal estrogen after breast cancer</span></div>
+</header>
+
+<nav class="hubside">
+  <a href="#overview">Overview</a>
+  <a href="#design">How the study was built</a>
+  <a href="#derivation">Cohort derivation</a>
+  <a href="#windows">The four windows</a>
+  <a href="#burden">Symptom burden</a>
+  <a href="#matching">Restriction and matching</a>
+  <a href="#absolute">Relative against absolute</a>
+  <a href="#receptor">Receptor status</a>
+  <a href="#endocrine">Endocrine therapy and burden</a>
+  <a href="#formulation">Vaginal against transdermal</a>
+  <a href="#alternatives">Can alternatives explain it?</a>
+  <a href="#trend">The monthly series</a>
+  <a href="#race">Race and ethnicity</a>
+  <a href="#limitations">Limitations</a>
+  <a href="#references">References</a>
+  <a href="#about">About the study</a>
+  <div class="sidefoot">Henry M. Blair<br>Department of Urology, Maimonides Medical Center<br>TriNetX US Collaborative Network<br>79 HCOs &middot; Jun 2024 &ndash; Mar 2026</div>
+</nav>
+
+<main class="hub">
+
+<section id="overview" class="sec">
+  <div class="masthead2">
+    <div class="tag">Retrospective cohort study &middot; TriNetX US Collaborative Network &middot; four five-month windows, Jun 2024 &ndash; Mar 2026</div>
+    <h1>Overburdened and Underserved</h1>
+    <p class="authors">Henry M. Blair &middot; Department of Urology, Maimonides Medical Center, Brooklyn, NY</p>
+    <p class="lede">Genitourinary syndrome of menopause is both more common and more severe after breast cancer than before it. Adjuvant endocrine therapy deepens estrogen deprivation beyond natural menopause, and the symptom burden is heavy enough to drive women off treatment that improves their survival. Guidelines accommodate this: ACOG, the Menopause Society and ASCO all support low-dose vaginal estrogen when non-hormonal measures fail. Between the guidance and the practice sat the boxed warning &mdash; which until November 2025 made no distinction by route, dose or indication, and which named breast cancer among its harms. <b>A woman with a breast-cancer history, reading a warning about breast cancer on the package of the drug offered for her symptoms, is the single patient for whom the extrapolation is most salient and least applicable.</b> If the deterrent effect is real, it should be concentrated there.</p>
+  </div>
+
+  <div class="statrow">
+    <div class="stat"><div class="statv">0.86</div><div class="statl">rate ratio, breast cancer against none</div><div class="stats">Nov 2025 &ndash; Mar 2026; 0.78 one year earlier</div></div>
+    <div class="stat"><div class="statv">13.7</div><div class="statl">per 10,000 &mdash; the deficit that never moved</div><div class="stats">13.6, 14.8, 14.1, 13.7 across the four windows</div></div>
+    <div class="stat"><div class="statv">16&ndash;29%</div><div class="statl">less likely after propensity matching</div><div class="stats">matching widened what restriction had narrowed</div></div>
+    <div class="stat"><div class="statv">6.6%</div><div class="statl">of the deficit explained by alternatives</div><div class="stats">5.1% of the prevalent deficit</div></div>
+  </div>
+
+  <div class="callout"><b>One prediction, tested four ways.</b> If physicians are prescription-averse in general, the trend should look the same for every group of women. If instead the aversion is specific &mdash; cued by the warning's own words &mdash; it should be visible precisely where the warning named a harm, and disproportionate use should follow. So the same question is asked across breast-cancer status, receptor status, endocrine-therapy exposure and oncologic burden, in one network, on one denominator definition, in four five-month windows that straddle the FDA's announcement. Every rate here is per 10,000 women aged 40 or older in care during that window.</div>
+
+  <div class="two">
+    <div class="keybox">
+      <h3>The question</h3>
+      <p>Do the women with the most documented genitourinary morbidity receive the treatment for it &mdash; and if not, is the shortfall explained by anything measurable: their diagnoses, their comorbidities, or their use of other therapies instead?</p>
+    </div>
+    <div class="keybox">
+      <h3>The answer</h3>
+      <p>No, and no. Women with breast cancer carry more vulvovaginal and urinary morbidity and initiate vaginal estrogen less often. Restricting to women who carry a vulvovaginal diagnosis narrows the gap; matching on everything measured <i>widens</i> it again, past where it began. Alternative therapies account for about one fifteenth of the deficit. The relative gap did narrow over two years &mdash; but it was narrowing before the FDA said anything, and on the absolute scale it did not narrow at all.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="background:#eef4fa">This is the breast-cancer arm of a larger vaginal-estrogen project. The trend analysis &mdash; whether prescribing changed at the FDA announcement, how it behaves against control drugs, and how uptake differs by race and by formulation &mdash; lives on its own page: <a href="/projects/ve-boxed-warning/"><b>Prescribing After the Warning Disappeared</b></a>.</div>
+</section>
+
+<section id="design" class="sec">
+  <h2>How the study was built <span class="snap">Figure 15</span></h2>
+  <p class="secintro">Five decisions carry this study, and each answers a documented failure mode of federated-network research.</p>
+
+  <h3>1. Four windows, not two</h3>
+  <p>Each is five months long: Jun&ndash;Oct 2024, Nov 2024&ndash;Mar 2025, Jun&ndash;Oct 2025, and Nov 2025&ndash;Mar 2026. Three precede the FDA announcement and one follows it, which supplies both within-year and season-matched across-year comparisons &mdash; so a rise can be checked against the same months a year earlier rather than against the season next door.</p>
+
+  <h3>2. A denominator that cannot drift</h3>
+  <p>Every window carries an incident denominator (women in care with no prior vaginal estrogen) and a prevalent one (no such washout). Prior care is established by an ICD-10-CM or CPT code in the <i>corresponding five-month window of the preceding year</i>, so the care contact that defines eligibility can never be the visit at which the prescription was written.</p>
+
+  <h3>3. Breast cancer defined two ways, then separately</h3>
+  <p>The primary definition admits a woman on either Z85.3 (personal history) or C50 (active disease) recorded before the window. Every analysis is then repeated on each code alone, because a history code and an active-disease code describe different women and may behave differently.</p>
+
+  <h3>4. Restriction before matching, and both reported</h3>
+  <p>Comparing all eligible women asks one question; comparing women who already carry a vulvovaginal diagnosis asks a narrower and fairer one; matching those women 1:1 on 21&ndash;22 covariates asks the narrowest. All three are reported, because they move in opposite directions and only showing one would mislead.</p>
+
+  <h3>5. Every snapshot named</h3>
+  <p>Counts were extracted while the network was stable, and the figures carry the snapshot they came from &mdash; 45,558,979 patients across 79 of 79 organizations for the vaginal-estrogen family, 40,374,371 across 77 of 79 for transdermal estradiol and the matched analyses. Two figures drawn off different refreshes cannot be mistaken for one another.</p>
+
+  <figure>
+    <img src="figures/Figure15_design.png" alt="Study design schematic: six questions, each with the cohorts and comparisons used to answer it">
+    <figcaption><b>Figure 15.</b> Study design. Women aged 40 or older in the TriNetX US Collaborative Network, assessed separately in four five-month windows. Breast cancer is defined by C50 or Z85.3 recorded before the window. Each row is a question, with the way it was answered to its right.</figcaption>
+  </figure>
+</section>
+
+<section id="derivation" class="sec">
+  <h2>Cohort derivation <span class="snap">Figure 11</span></h2>
+  <p class="secintro">The cohort is reached from the network one criterion at a time. Each band is a question the query tree answers.</p>
+  <figure>
+    <img src="figures/Figure11_derivation.png" alt="Cohort and query derivation: four bands running from the monthly trend to the analyses that explain the gap">
+    <figcaption><b>Figure 11.</b> Cohort and query derivation. Dark boxes are cohorts, solid colour marks the query families run against them, and outlined boxes are the quantities each family produces. Every count in the spine is addressed by its query name in the VE master sheet, never typed in.</figcaption>
+  </figure>
+</section>
+
+<section id="windows" class="sec">
+  <h2>The four windows <span class="snap">Figure 7 &middot; Table 1</span></h2>
+  <p class="secintro">Roughly six million women were eligible in each window, including nearly half a million with breast cancer. Initiation rose by more than half in the overall population across the two years. In every window, women with breast cancer initiated vaginal estrogen less often than women without.</p>
+  <figure>
+    <img src="figures/Figure7_windows.png" alt="Vaginal estrogen initiation per 10,000 women in care across four windows, breast cancer against no breast cancer, with rate ratios">
+    <figcaption><b>Figure 7.</b> Initiation per 10,000 women in care, by breast-cancer status, in each five-month window. The rate ratio moves from 0.79 to 0.86 across two years; both groups rise, and the breast-cancer group rises from a lower base.</figcaption>
+  </figure>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Window</th><th>Women in care</th><th>Initiators</th><th>Breast cancer, in care</th><th>Breast cancer, initiators</th><th>No breast cancer, in care</th><th>No breast cancer, initiators</th></tr></thead>
+    <tbody>
+      <tr><td>Jun&ndash;Oct 2024</td><td class="n"><span data-q="all_den_24j">5,474,512</span></td><td class="n"><span data-q="all_num_24j">34,251</span></td><td class="n"><span data-q="bc_den_24j">448,767</span></td><td class="n"><span data-q="bc_num_24j">2,247</span></td><td class="n"><span data-q="nb_den_24j">5,025,745</span></td><td class="n"><span data-q="nb_num_24j">32,004</span></td></tr>
+      <tr><td>Nov 2024&ndash;Mar 2025</td><td class="n"><span data-q="all_den_24n">5,445,308</span></td><td class="n"><span data-q="all_num_24n">36,249</span></td><td class="n"><span data-q="bc_den_24n">447,701</span></td><td class="n"><span data-q="bc_num_24n">2,373</span></td><td class="n"><span data-q="nb_den_24n">4,997,607</span></td><td class="n"><span data-q="nb_num_24n">33,876</span></td></tr>
+      <tr><td>Jun&ndash;Oct 2025</td><td class="n"><span data-q="all_den_25j">5,573,568</span></td><td class="n"><span data-q="all_num_25j">47,782</span></td><td class="n"><span data-q="bc_den_25j">467,072</span></td><td class="n"><span data-q="bc_num_25j">3,399</span></td><td class="n"><span data-q="nb_den_25j">5,106,496</span></td><td class="n"><span data-q="nb_num_25j">44,383</span></td></tr>
+      <tr class="up"><td>Nov 2025&ndash;Mar 2026</td><td class="n"><span data-q="all_den_25n">5,393,573</span></td><td class="n"><span data-q="all_num_25n">52,841</span></td><td class="n"><span data-q="bc_den_25n">459,271</span></td><td class="n"><span data-q="bc_num_25n">3,922</span></td><td class="n"><span data-q="nb_den_25n">4,934,302</span></td><td class="n"><span data-q="nb_num_25n">48,919</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tblnote"><b>Table 1.</b> Incident initiators over in-care denominators, by window. Every cell is read live from the <em>BCa</em> tab of the VE master sheet by the name of the query that produced it, baked in at build and re-read when this page loads &mdash; so the table is right a minute after the workbook changes. The rates and ratios drawn from these counts are in Figure 7. Women initiating vaginal estrogen with breast cancer were about seven years older than those without.</p>
+  <p>Prescribing grew faster, proportionally, in the breast-cancer cohort, narrowing the relative disparity from roughly 21% to 14%. The greatest narrowing happened <i>before</i> the FDA announcement, and the difference in growth across the announcement window itself was not statistically significant. Convergence was more pronounced when breast cancer was defined by C50 than by Z85.3 alone &mdash; active disease behaving differently from a history code, as the design anticipated.</p>
+</section>
+
+<section id="burden" class="sec">
+  <h2>Symptom burden <span class="snap">Figure 9</span></h2>
+  <p class="secintro">The disparity would be unremarkable if these women had less to treat. They have more.</p>
+  <p>Among all eligible women, postmenopausal atrophic vaginitis was documented roughly 70% more often in women with breast cancer, and bilateral oophorectomy about three times as often &mdash; reflecting both risk-reducing surgery and therapeutic ovarian ablation. Urinary tract infection, dysuria, frequency and urgency were all more common. The differences persisted after restricting to women who actually initiated vaginal estrogen, who additionally showed greater exposure to urinary antimicrobials and bladder medications. And in condition-specific analysis, women carrying a documented diagnosis of postmenopausal atrophic vaginitis &mdash; a condition for which vaginal estrogen is the established treatment &mdash; were about <b>half as likely to initiate it if they also had breast cancer</b>.</p>
+  <figure>
+    <img src="figures/Figure9_burden.png" alt="Forest plot: documented genitourinary burden ratio and code-restricted initiation ratio for each condition, breast cancer against no breast cancer">
+    <figcaption><b>Figure 9.</b> Each row is a documented condition. The filled marker is the prevalence ratio of that condition among eligible women; the open marker is the rate ratio of vaginal-estrogen initiation among the women carrying it. Burden sits right of 1.0; initiation sits left of it. The two columns on the right give both numbers.</figcaption>
+  </figure>
+</section>
+
+<section id="matching" class="sec">
+  <h2>Restriction and matching <span class="snap">Figure 12</span></h2>
+  <p class="secintro">Two objections to the headline comparison are that these women differ in what they have, and in everything else about them. Both were tested, and they pull in opposite directions.</p>
+  <p>Restricting eligibility to women with a documented vulvovaginal diagnosis before the window &mdash; N95.2, N90, N94.1 or N89.8, codes for which vaginal estrogen is a reasonable response &mdash; moved the disparity toward 1.00 but did not remove it. Propensity matching those women 1:1 on 21&ndash;22 covariates (age, genitourinary and menopausal diagnoses, urinary morbidity, comorbidities and medication exposure; maximum standardised difference after matching 0.054) moved it back past where it started. Across all four windows, matched women with breast cancer were <b>16&ndash;29% less likely</b> to initiate vaginal estrogen than matched women without, despite balance on everything measured.</p>
+  <figure>
+    <img src="figures/Figure12_matching.png" alt="Rate ratios for breast cancer against no breast cancer in each window, under three analytic cohorts: all eligible, vulvovaginal-code restricted, and propensity matched">
+    <figcaption><b>Figure 12.</b> The same comparison under three cohorts, in each window. Restriction moves the disparity toward 1.00; matching moves it back past where it was unrestricted. The matched estimate narrows over time too &mdash; initiation rose about 48% among matched women with breast cancer against 27% among matched women without &mdash; so the convergence is growth in the numerator, not decline in the comparison group.</figcaption>
+  </figure>
+  <div class="callout">Matching cannot account for symptom severity, patient preference, contraindication, or a clinician's reading of oncologic risk. These findings identify a treatment gap; they do not establish that therapy was withheld inappropriately.</div>
+</section>
+
+<section id="absolute" class="sec">
+  <h2>Relative against absolute</h2>
+  <p class="secintro">The two scales disagree about whether anything improved, and both are correct.</p>
+  <p>Incident initiation rose in both cohorts by almost exactly the same absolute amount &mdash; 35.3 per 10,000 among women with breast cancer, 35.5 among women without. Because the breast-cancer cohort started lower, an equal absolute gain is a larger proportional gain, which is what the rate ratio and its change (&Delta;RR 1.10, 95% CI 1.05&ndash;1.16) record. On the absolute scale nothing moved at all: the risk difference was 13.6, 14.8, 14.1 and 13.7 per 10,000 across the four windows.</p>
+  <div class="callout"><b>Per 10,000 eligible women, the number with breast cancer who did not start vaginal estrogen was the same at the end of the study as at the beginning.</b> Reporting only the risk ratio would suggest the gap was closing. On the scale that counts women, it was not.</div>
+</section>
+
+<section id="receptor" class="sec">
+  <h2>Receptor status <span class="snap">Figures 5&ndash;6</span></h2>
+  <p class="secintro">The biological argument for caution applies to hormone-sensitive disease. The prescribing does not follow it.</p>
+  <p>Receptor status was taken from Z17.0 (positive) and Z17.1 (negative) recorded before each window, partitioning the cancer cohort exactly into ER+, ER&minus;, ambiguous (both codes) and unrecorded (neither). Because status is poorly documented, a broader prescription-augmented definition was also used: women with no negative code who carried either a Z17.0 or a prescription for tamoxifen, anastrozole, letrozole or exemestane. Comparing ER&minus; with ER+ women revealed no consistent pattern &mdash; the groups initiated at similar rates and grew similarly across windows, under both the code-only and the drug-augmented definitions.</p>
+  <p>Averaged across windows, receptor status was undocumented in about <b>56%</b> of women with breast cancer, and the undocumented group consistently had the <i>highest</i> initiation rates of all. Receptor-specific comparisons therefore describe a selected slice, and the absence of a gradient is not evidence that receptor status does not matter to prescribing.</p>
+  <figure>
+    <img src="figures/Figure6_receptor.png" alt="Three panels: initiation by receptor class, ER-positive against ER-negative rate ratios by window and definition, and the share of women with documented receptor status">
+    <figcaption><b>Figure 6.</b> <b>A.</b> Initiation by receptor class in each window. <b>B.</b> ER-positive against ER-negative, by window and by definition; every interval crosses 1.0. <b>C.</b> The share of eligible women with breast cancer whose receptor status is recorded at all &mdash; roughly a third, unchanged across the study.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure5_receptor_windows.png" alt="Grouped bars of incident and prevalent prescribing rates across four windows by breast cancer and receptor status">
+    <figcaption><b>Figure 5.</b> Incident (A) and prevalent (B) prescribing across the four windows, by breast-cancer and receptor status, with the rate ratio above each pair. The receptor strata track one another; the breast-cancer against no-breast-cancer contrast is the one that separates.</figcaption>
+  </figure>
+</section>
+
+<section id="endocrine" class="sec">
+  <h2>Endocrine therapy and oncologic burden <span class="snap">Table 2</span></h2>
+  <p class="secintro">Aromatase inhibitors suppress peripheral estrogen synthesis almost completely; tamoxifen modulates receptor signalling. That mechanistic difference is the one place a prescribing gradient would be clinically defensible, and a Danish cohort has reported increased recurrence risk confined to the aromatase-inhibitor subgroup.</p>
+  <p>Among women with breast cancer and documented genitourinary diagnoses, initiation rose across every endocrine-therapy group. Women previously exposed to aromatase inhibitors alone initiated less often than women exposed to tamoxifen alone, with a <b>20% gap in the final window</b> (174.9 against 216.1 per 10,000). But the gap was not consistent in the preceding windows (113.4 against 129.3; 116.6 against 118.4; 159.6 against 154.9), and there is no evidence the announcement altered it (&Delta;RR, window 4 against window 2: aromatase inhibitor against tamoxifen 0.82, 95% CI 0.60&ndash;1.13). Women exposed to both agents initiated at rates indistinguishable from tamoxifen alone, which further complicates the reading &mdash; a cumulative prescription history cannot tell current therapy from past.</p>
+  <p>Oncologic treatment burden ran the other way. Women with greater documented burden &mdash; systemic antineoplastic exposure by ATC class, radiation, or nodal metastasis &mdash; initiated vaginal estrogen <b>more</b> often than lower-burden women, by 10&ndash;14%, significant in three of the four windows. The association was stronger under the active-disease code than under the history code.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Oncologic burden</th><th>Low burden</th><th>High burden</th><th>Rate ratio</th></tr></thead>
+    <tbody>
+      <tr><td>Jun&ndash;Oct 2024</td><td class="n">47.8</td><td class="n">54.6</td><td class="n">1.14 (1.05&ndash;1.24)</td></tr>
+      <tr><td>Nov 2024&ndash;Mar 2025</td><td class="n">53.2</td><td class="n">52.7</td><td class="n">0.99 (0.91&ndash;1.08)</td></tr>
+      <tr><td>Jun&ndash;Oct 2025</td><td class="n">70.1</td><td class="n">77.5</td><td class="n">1.11 (1.03&ndash;1.18)</td></tr>
+      <tr><td>Nov 2025&ndash;Mar 2026</td><td class="n">82.4</td><td class="n">90.6</td><td class="n">1.10 (1.03&ndash;1.17)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tblnote"><b>Table 2.</b> Initiation per 10,000 women with breast cancer, by documented oncologic treatment burden. The women who have been treated hardest for their cancer are not the ones being denied treatment for its consequences.</p>
+</section>
+
+<section id="formulation" class="sec">
+  <h2>Vaginal against transdermal <span class="snap">Figure 8 &middot; Table 3</span></h2>
+  <p class="secintro">If the deterrent is systemic estrogen exposure rather than estrogen as such, the two routes should separate &mdash; and they do, by a factor of about five.</p>
+  <p>In the final window, breast cancer was associated with 14% lower vaginal estrogen initiation (RR 0.86, 0.83&ndash;0.89) and <b>77% lower transdermal estradiol initiation</b> (RR 0.23, 0.18&ndash;0.28). Both formulations are prescribed less to women with breast cancer; the relative deficit is roughly five times larger for the systemic one. The predominance of vaginal over transdermal was 3.77-fold greater among women with cancer than among women without &mdash; 44.46 against 11.78.</p>
+  <figure>
+    <img src="figures/Figure8_transdermal.png" alt="Transdermal estrogen initiation per 10,000 women in care across four windows, breast cancer against no breast cancer">
+    <figcaption><b>Figure 8.</b> Transdermal estradiol initiation across the same four windows. Note the vertical scale: the whole figure fits inside the first bar of Figure 7. Unlike vaginal estrogen, this disparity <i>widened</i> across the study &mdash; from RR 0.34 to 0.23 (&Delta;RR 0.67, 0.48&ndash;0.93).</figcaption>
+  </figure>
+  <div class="callout">The substantially lower use of transdermal estradiol should not be read as undertreatment. It has different indications and different oncologic risk, and prescribing that distinguishes local from systemic estrogen is prescribing that is working as professional guidance asks. The divergence between the two routes is the clearest evidence in this study that the distinction is reaching practice &mdash; which makes the residual vaginal-estrogen deficit harder to explain, not easier.</div>
+</section>
+
+<section id="alternatives" class="sec">
+  <h2>Can alternatives explain it? <span class="snap">Figures 13&ndash;14</span></h2>
+  <p class="secintro">The obvious defence is that these women are being treated, just with something else. They are &mdash; a little.</p>
+  <p>Women with breast cancer did initiate the alternatives more often: in the final window they were 39% more likely to start prasterone or ospemifene and almost four times as likely to start vaginal hyaluronate, an ordering that held in all four windows. But a large relative increase in an uncommon therapy is a small absolute number. Across the four windows the excess prescribing of documented alternatives accounted for about <b>6.6% of the mean incident deficit</b> and <b>5.1% of the prevalent deficit</b>.</p>
+  <figure>
+    <img src="figures/Figure14_alternatives_mean.png" alt="Two panels showing the mean rate difference per 10,000 for each treatment class and the residual vaginal estrogen deficit">
+    <figcaption><b>Figure 14.</b> Mean difference per 10,000 women in care, breast cancer minus no breast cancer, for each treatment class. Bars left of zero were prescribed less to women with breast cancer. The residual deficit is what remains of the vaginal-estrogen gap once every documented alternative is credited against it.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure13_alternatives_windows.png" alt="The same decomposition shown separately for each of the four windows, incident and prevalent">
+    <figcaption><b>Figure 13.</b> The same decomposition window by window. The offset never exceeds 8%.</figcaption>
+  </figure>
+  <p>This is a statement about documented prescribing, not about whether symptoms were addressed. Over-the-counter moisturisers and lubricants are not captured by the network at all, the treatments are not therapeutically interchangeable, and a woman may receive more than one. The finding is that the vaginal-estrogen deficit is not accompanied by a comparable increase in documented alternatives &mdash; not that no alternative treatment occurred.</p>
+</section>
+
+<section id="trend" class="sec">
+  <h2>The monthly series <span class="snap">Figures 1&ndash;4</span></h2>
+  <p class="secintro">The window comparisons say the gap narrowed. The monthly series says when &mdash; and the answer is: before the announcement.</p>
+  <p>Monthly initiation was modelled separately by breast-cancer status from January 2023, with segmented log-linear regression weighted by prescription count and an annual Fourier seasonality term, the interruption prespecified at November 2025. Before it, initiation was already rising at <b>31.4% a year among women with breast cancer and 25.1% among women without</b>. Neither cohort showed a significant step at the announcement; both showed significant subsequent acceleration, with no evidence that one accelerated more than the other. The three negative controls &mdash; levothyroxine, atorvastatin and alendronate &mdash; did not show comparable acceleration within either stratum.</p>
+  <figure>
+    <img src="figures/Figure1_monthly.png" alt="Monthly vaginal estrogen initiation per 10,000 women, January 2023 to June 2026, plotted separately for women with and without breast cancer with fitted segmented trends">
+    <figcaption><b>Figure 1.</b> Monthly initiation per 10,000 women in care, by breast-cancer status. The fitted segmented model does not step at the announcement; it bends. Shaded months are post-announcement, open markers April to June 2026.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure3_controls.png" alt="Vaginal estrogen indexed against three negative-control drugs with the fitted segmented trend, separately by breast cancer status">
+    <figcaption><b>Figure 3.</b> Each drug indexed to its own pre-announcement mean at 100. The heavy line is vaginal estrogen with its segmented fit; the dashed line is its pre-announcement trend projected forward. The controls do not accelerate.</figcaption>
+  </figure>
+  <figure>
+    <img src="figures/Figure2_departure.png" alt="Departure of each drug from its own projected pre-announcement trend, by breast cancer stratum">
+    <figcaption><b>Figure 2.</b> The same series expressed as departure from each drug's own projection, so zero is on trend. The July 2025 vertical step is an identification artifact.</figcaption>
+  </figure>
+  <h3>Where the estimate stops holding</h3>
+  <p>Moving the assumed break month revealed acceleration that <b>predates</b> November 2025, and extending the observation window attenuated the post-announcement estimate while narrowing its interval. Both are shown rather than buried, because together they set the limit of what this design can claim.</p>
+  <figure>
+    <img src="figures/Figure4_breakmonth.png" alt="Sensitivity of the estimated slope change to the assumed break month and to the length of the analytic window">
+    <figcaption><b>Figure 4.</b> Top: the break month moved from July 2025 to January 2026, window held at 39 months. Bottom: the window extended with the break held at November 2025. The estimate is not anchored to November and does not survive the added months unchanged.</figcaption>
+  </figure>
+  <div class="callout">Two questions have to be separated. <b>Did prescribing increase around the FDA announcement?</b> Yes. <b>Did the announcement cause it?</b> This design cannot say. Rising awareness of GSM, accumulating safety evidence, evolving guidance and greater attention to survivorship quality of life were all already in motion, and the announcement may be as much a reflection of that shift as a contributor to it.</div>
+</section>
+
+<section id="race" class="sec">
+  <h2>Race and ethnicity <span class="snap">Figure 10 &middot; Table 4</span></h2>
+  <p class="secintro">The eligible population resembles the census. The treated population does not, and breast cancer makes no difference to that.</p>
+  <p>White women were overrepresented among initiators and Black and Asian women underrepresented, in both the breast-cancer and no-breast-cancer populations. Among women with breast cancer, Black women were 11.70% of those eligible and 5.90% of those initiating &mdash; <b>about half their proportional representation</b> (ratio 0.50, 0.43&ndash;0.59). Asian women were at about three quarters (0.75, 0.60&ndash;0.94). The figures in women without breast cancer are almost identical (0.53 and 0.76), which is the point: this gap is not specific to breast-cancer prescribing. No comparable disparity appeared by Hispanic or Latino ethnicity.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Race</th><th>Breast cancer: eligible &rarr; initiators</th><th>Ratio</th><th>No breast cancer: eligible &rarr; initiators</th><th>Ratio</th></tr></thead>
+    <tbody>
+      <tr><td>White</td><td class="n">76.53% &rarr; 84.44%</td><td class="n">1.10 (1.08&ndash;1.12)</td><td class="n">72.29% &rarr; 80.67%</td><td class="n">1.12 (1.11&ndash;1.12)</td></tr>
+      <tr class="dn"><td>Black</td><td class="n">11.70% &rarr; 5.90%</td><td class="n">0.50 (0.43&ndash;0.59)</td><td class="n">14.07% &rarr; 7.45%</td><td class="n">0.53 (0.51&ndash;0.55)</td></tr>
+      <tr class="dn"><td>Asian</td><td class="n">4.04% &rarr; 3.04%</td><td class="n">0.75 (0.60&ndash;0.94)</td><td class="n">4.26% &rarr; 3.22%</td><td class="n">0.76 (0.71&ndash;0.80)</td></tr>
+      <tr><td>Other</td><td class="n">7.73% &rarr; 6.62%</td><td class="n">0.86 (0.74&ndash;1.00)</td><td class="n">9.38% &rarr; 8.66%</td><td class="n">0.92 (0.89&ndash;0.96)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tblnote"><b>Table 4.</b> Share of the eligible population against share of initiators, by race and breast-cancer status. The ratio is the second share over the first: 1.00 would mean a group is treated in proportion to its presence in the population in care.</p>
+  <figure>
+    <img src="figures/Figure10_race.png" alt="Initiation rates per 10,000 women and rate ratios against White women, by race and ethnicity, before and after the FDA announcement">
+    <figcaption><b>Figure 10.</b> Initiation rates and rate ratios against White women, in the windows either side of the announcement. The racial gaps are the same shape in both.</figcaption>
+  </figure>
+</section>
+
+<section id="limitations" class="sec">
+  <h2>Limitations</h2>
+  <ul class="lim">
+    <li><b>Records, not patients.</b> The network captures documented diagnoses and prescriptions. Prescriptions filled outside contributing organizations are invisible, and a recorded prescription establishes neither dispensing nor adherence nor response. The prior-care requirement reduces but cannot eliminate misclassifying an established user as a new one.</li>
+    <li><b>Diagnosis codes are a poor proxy for symptoms.</b> Several included codes have causes unrelated to estrogen deficiency, and women with breast cancer are in contact with the health system more often &mdash; so some of the extra documented morbidity may be extra documentation rather than extra morbidity.</li>
+    <li><b>Matching handles only what was measured.</b> Severity, preference, recurrence risk, contraindication and clinician judgement are not in the data, and the matched estimate describes the matched population rather than the whole eligible one.</li>
+    <li><b>Breast cancer is a code, not a chart.</b> An active-disease code does not establish ongoing disease, time since diagnosis was not controlled, receptor status was usually missing, and the prescription-augmented definition buys coverage at the cost of depending on endocrine-therapy history.</li>
+    <li><b>Alternative-therapy accounting is descriptive.</b> Non-prescription treatments are not captured, the rate differences may include overlapping patients, and some query families were refreshed against different network snapshots.</li>
+    <li><b>The time series cannot carry a causal claim.</b> Post-announcement data are limited and immature, different break months and follow-up lengths give different answers, and negative controls cannot absorb everything specific to menopausal care.</li>
+    <li><b>Small-cell masking and multiplicity.</b> Counts of 1&ndash;10 are returned as 10 by the platform, which limited several subgroup and sequential-treatment analyses, and the number of secondary comparisons warrants caution about any isolated significant result.</li>
+  </ul>
+</section>
+
+<section id="references" class="sec">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Baumgart J, Nilsson K, Evers AS, Kallak TK, Poromaa IS. Sexual dysfunction in women on adjuvant endocrine therapy after breast cancer. <i>Menopause</i>. 2013;20(2):162&ndash;168.</li>
+    <li>Crandall CJ, Hovey KM, Andrews CA, et al. Breast cancer, endometrial cancer, and cardiovascular events in participants who used vaginal estrogen in the Women's Health Initiative Observational Study. <i>Menopause</i>. 2018;25(1):11&ndash;20.</li>
+    <li>American College of Obstetricians and Gynecologists. Committee Opinion No. 659: the use of vaginal estrogen in women with a history of estrogen-dependent breast cancer. <i>Obstet Gynecol</i>. 2016;127(3):e93&ndash;e96.</li>
+    <li>The 2020 genitourinary syndrome of menopause position statement of The North American Menopause Society. <i>Menopause</i>. 2020;27(9):976&ndash;992.</li>
+    <li>Runowicz CD, Leach CR, Henry NL, et al. American Cancer Society / American Society of Clinical Oncology breast cancer survivorship care guideline. <i>J Clin Oncol</i>. 2016;34(6):611&ndash;635.</li>
+    <li>Faubion SS, Larkin LC, Stuenkel CA, et al. Management of genitourinary syndrome of menopause in women with or at high risk for breast cancer. <i>Menopause</i>. 2018;25(6):596&ndash;608.</li>
+    <li>Portman DJ, Gass MLS. Genitourinary syndrome of menopause: new terminology for vulvovaginal atrophy. <i>Menopause</i>. 2014;21(10):1063&ndash;1068.</li>
+    <li>Cold S, Cold F, Jensen M-B, et al. Systemic or vaginal hormone therapy after early breast cancer: a Danish observational cohort study. <i>J Natl Cancer Inst</i>. 2022;114(10):1347&ndash;1354.</li>
+  </ol>
+</section>
+
+<section id="about" class="sec">
+  <h2>About the study</h2>
+  <p>Henry M. Blair &middot; Department of Urology, Maimonides Medical Center, Brooklyn, NY. Retrospective, aggregate-level cohort study on the TriNetX US Collaborative Network; counts of 1&ndash;10 are returned by the platform as 10 and reported as &le;10. Approved by the institutional review boards of Maimonides Medical Center and SUNY Downstate Health Sciences University. Each analysis was extracted on a single day while the network held stable.</p>
+  <p>Every count on this page is addressed by the name of the query that produced it in the VE master sheet, read at build time and re-read in your browser when the page loads. Nothing on this page computes a statistic: the ratios and intervals shown are the spreadsheet's and the figures' own. Queries are available as PDF and HTML <a href="/contact/">upon reasonable request</a>.</p>
+  <p class="tblnote">Companion work: <a href="/projects/ve-boxed-warning/">the trend, control drugs, formulation and racial equity of uptake</a> &mdash; the same query tree, asked of the whole population.</p>
+</section>
+
+</main>
+<script src="/assets/live-ve-breast-cancer.js" defer></script>
+  <script src="/assets/figzoom.js?v=f4feae2066" defer></script>
+
+
+<!--ANALYTICS--><script data-goatcounter="https://henryblair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!--/ANALYTICS-->
+</body>
+</html>

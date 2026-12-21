@@ -4,6 +4,9 @@
   "use strict";
   var FIELDS = {"readmit_norx": ["30-day readmission", "n1 (%1) [Wilson]", "pct", "Rx_vs_NoRx"], "readmit_rr": ["30-day readmission", "RR [Katz]", "ratio", "Rx_vs_NoRx"], "readmit_rx": ["30-day readmission", "n2 (%2) [Wilson]", "pct", "Rx_vs_NoRx"]};
   var URLS = {"Rx_vs_NoRx": "https://docs.google.com/spreadsheets/d/11U1zAc3idXhyFsKEhSYhCVYEVfrj3EkYGlaqC_1DrfA/gviz/tq?tqx=out:csv&headers=0&sheet=Rx_vs_NoRx"};
+  var HEADERS = ["Key", "Comparison", "Proportion", "Variable", "Abstract"];
+  var LABEL = "Variable";
+  var COLUMNS = null;
   if (!document.querySelector("[data-q]")) return;
 
   function cells(line) {
@@ -67,15 +70,24 @@
   }
 
   function readTab(txt) {
-      var rows = {}, hdr = null;
+      var rows = {}, hdr = COLUMNS ? COLUMNS.slice() : null, section = null;
       txt.split(/\r?\n/).forEach(function (line) {
         if (!line) return;
-        var f = cells(line), first = (f[0] || "").trim(), d = {}, i;
-        if (first === "Key") { hdr = f.map(function (c) { return (c || "").trim(); }); return; }
+        var f = cells(line), first = (f[0] || "").trim(), d = {}, i, bare = true;
+        if (HEADERS.indexOf(first) > -1) {
+          if (!COLUMNS) hdr = f.map(function (c) { return (c || "").trim(); });
+          section = null; return;
+        }
         if (!hdr || !first) return;
+        for (i = 1; i < f.length; i++) { if ((f[i] || "").trim()) { bare = false; break; } }
+        if (bare) { section = first; return; }   // a sub-heading, not a data row
         for (i = 0; i < hdr.length; i++) d[hdr[i]] = f[i];
-        var v = (d.Variable || "").trim();
+        var v = ((d[LABEL] || "") + "").trim() || first;
         if (v && !(v in rows)) rows[v] = d;
+        if (section && v) {
+          var q = section + " | " + v;
+          if (!(q in rows)) rows[q] = d;
+        }
       });
       return rows;
   }

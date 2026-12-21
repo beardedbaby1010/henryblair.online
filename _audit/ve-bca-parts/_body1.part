@@ -1,0 +1,83 @@
+<body>
+
+<header class="hubbar">
+  <div class="ht">Overburdened and Underserved <span>&middot; vaginal estrogen after breast cancer</span></div>
+</header>
+
+<nav class="hubside">
+  <a href="#overview">Overview</a>
+  <a href="#design">How the study was built</a>
+  <a href="#derivation">Cohort derivation</a>
+  <a href="#windows">The four windows</a>
+  <a href="#burden">Symptom burden</a>
+  <a href="#matching">Restriction and matching</a>
+  <a href="#absolute">Relative against absolute</a>
+  <a href="#receptor">Receptor status</a>
+  <a href="#endocrine">Endocrine therapy and burden</a>
+  <a href="#formulation">Vaginal against transdermal</a>
+  <a href="#alternatives">Can alternatives explain it?</a>
+  <a href="#trend">The monthly series</a>
+  <a href="#race">Race and ethnicity</a>
+  <a href="#limitations">Limitations</a>
+  <a href="#references">References</a>
+  <a href="#about">About the study</a>
+  <div class="sidefoot">Henry M. Blair<br>Department of Urology, Maimonides Medical Center<br>TriNetX US Collaborative Network<br>79 HCOs &middot; Jun 2024 &ndash; Mar 2026</div>
+</nav>
+
+<main class="hub">
+
+<section id="overview" class="sec">
+  <div class="masthead2">
+    <div class="tag">Retrospective cohort study &middot; TriNetX US Collaborative Network &middot; four five-month windows, Jun 2024 &ndash; Mar 2026</div>
+    <h1>Overburdened and Underserved</h1>
+    <p class="authors">Henry M. Blair &middot; Department of Urology, Maimonides Medical Center, Brooklyn, NY</p>
+    <p class="lede">Genitourinary syndrome of menopause is both more common and more severe after breast cancer than before it. Adjuvant endocrine therapy deepens estrogen deprivation beyond natural menopause, and the symptom burden is heavy enough to drive women off treatment that improves their survival. Guidelines accommodate this: ACOG, the Menopause Society and ASCO all support low-dose vaginal estrogen when non-hormonal measures fail. Between the guidance and the practice sat the boxed warning &mdash; which until November 2025 made no distinction by route, dose or indication, and which named breast cancer among its harms. <b>A woman with a breast-cancer history, reading a warning about breast cancer on the package of the drug offered for her symptoms, is the single patient for whom the extrapolation is most salient and least applicable.</b> If the deterrent effect is real, it should be concentrated there.</p>
+  </div>
+
+  <div class="statrow">
+    <div class="stat"><div class="statv">0.86</div><div class="statl">rate ratio, breast cancer against none</div><div class="stats">Nov 2025 &ndash; Mar 2026; 0.78 one year earlier</div></div>
+    <div class="stat"><div class="statv">13.7</div><div class="statl">per 10,000 &mdash; the deficit that never moved</div><div class="stats">13.6, 14.8, 14.1, 13.7 across the four windows</div></div>
+    <div class="stat"><div class="statv">16&ndash;29%</div><div class="statl">less likely after propensity matching</div><div class="stats">matching widened what restriction had narrowed</div></div>
+    <div class="stat"><div class="statv">6.6%</div><div class="statl">of the deficit explained by alternatives</div><div class="stats">5.1% of the prevalent deficit</div></div>
+  </div>
+
+  <div class="callout"><b>One prediction, tested four ways.</b> If physicians are prescription-averse in general, the trend should look the same for every group of women. If instead the aversion is specific &mdash; cued by the warning's own words &mdash; it should be visible precisely where the warning named a harm, and disproportionate use should follow. So the same question is asked across breast-cancer status, receptor status, endocrine-therapy exposure and oncologic burden, in one network, on one denominator definition, in four five-month windows that straddle the FDA's announcement. Every rate here is per 10,000 women aged 40 or older in care during that window.</div>
+
+  <div class="two">
+    <div class="keybox">
+      <h3>The question</h3>
+      <p>Do the women with the most documented genitourinary morbidity receive the treatment for it &mdash; and if not, is the shortfall explained by anything measurable: their diagnoses, their comorbidities, or their use of other therapies instead?</p>
+    </div>
+    <div class="keybox">
+      <h3>The answer</h3>
+      <p>No, and no. Women with breast cancer carry more vulvovaginal and urinary morbidity and initiate vaginal estrogen less often. Restricting to women who carry a vulvovaginal diagnosis narrows the gap; matching on everything measured <i>widens</i> it again, past where it began. Alternative therapies account for about one fifteenth of the deficit. The relative gap did narrow over two years &mdash; but it was narrowing before the FDA said anything, and on the absolute scale it did not narrow at all.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="background:#eef4fa">This is the breast-cancer arm of a larger vaginal-estrogen project. The trend analysis &mdash; whether prescribing changed at the FDA announcement, how it behaves against control drugs, and how uptake differs by race and by formulation &mdash; lives on its own page: <a href="/projects/ve-boxed-warning/"><b>Prescribing After the Warning Disappeared</b></a>.</div>
+</section>
+
+<section id="design" class="sec">
+  <h2>How the study was built <span class="snap">Figure 15</span></h2>
+  <p class="secintro">Five decisions carry this study, and each answers a documented failure mode of federated-network research.</p>
+
+  <h3>1. Four windows, not two</h3>
+  <p>Each is five months long: Jun&ndash;Oct 2024, Nov 2024&ndash;Mar 2025, Jun&ndash;Oct 2025, and Nov 2025&ndash;Mar 2026. Three precede the FDA announcement and one follows it, which supplies both within-year and season-matched across-year comparisons &mdash; so a rise can be checked against the same months a year earlier rather than against the season next door.</p>
+
+  <h3>2. A denominator that cannot drift</h3>
+  <p>Every window carries an incident denominator (women in care with no prior vaginal estrogen) and a prevalent one (no such washout). Prior care is established by an ICD-10-CM or CPT code in the <i>corresponding five-month window of the preceding year</i>, so the care contact that defines eligibility can never be the visit at which the prescription was written.</p>
+
+  <h3>3. Breast cancer defined two ways, then separately</h3>
+  <p>The primary definition admits a woman on either Z85.3 (personal history) or C50 (active disease) recorded before the window. Every analysis is then repeated on each code alone, because a history code and an active-disease code describe different women and may behave differently.</p>
+
+  <h3>4. Restriction before matching, and both reported</h3>
+  <p>Comparing all eligible women asks one question; comparing women who already carry a vulvovaginal diagnosis asks a narrower and fairer one; matching those women 1:1 on 21&ndash;22 covariates asks the narrowest. All three are reported, because they move in opposite directions and only showing one would mislead.</p>
+
+  <h3>5. Every snapshot named</h3>
+  <p>Counts were extracted while the network was stable, and the figures carry the snapshot they came from &mdash; 45,558,979 patients across 79 of 79 organizations for the vaginal-estrogen family, 40,374,371 across 77 of 79 for transdermal estradiol and the matched analyses. Two figures drawn off different refreshes cannot be mistaken for one another.</p>
+
+  <figure>
+    <img src="figures/Figure15_design.png" alt="Study design schematic: six questions, each with the cohorts and comparisons used to answer it">
+    <figcaption><b>Figure 15.</b> Study design. Women aged 40 or older in the TriNetX US Collaborative Network, assessed separately in four five-month windows. Breast cancer is defined by C50 or Z85.3 recorded before the window. Each row is a question, with the way it was answered to its right.</figcaption>
+  </figure>
+</section>

@@ -250,12 +250,29 @@ PROJECTS = [
                    "at the announcement, not at the label. It did not reach everyone equally.",
         "stats": [("+45.0%", "change in slope at Nov 2025"),
                   ("+48% vs +21%", "five-month rise vs a year earlier"),
-                  ("0.77", "rate ratio in breast-cancer survivors"),
+                  ("+37.6%", "slope change, continuing use"),
                   ("39.8 → 56.4", "White–Black gap per 10,000")],
         "tags": ["Menopause", "GSM", "FDA labeling", "Pharmacoepidemiology", "Breast cancer", "TriNetX"],
         "page": {"kind": "static"},
         "paper": {"pdf": "Maimo_Work/3_VE/Old/Old_Manuscripts/Henry - VE Manuscript V3.pdf",
                   "label": "Manuscript V3", "note": "Co-authored with Dr. Arshia Sandozi."},
+    },
+
+    {
+        "slug": "ve-breast-cancer", "tab": "VE after Breast Cancer", "group": "current",
+        "title": "Overburdened and Underserved",
+        "kicker": "Retrospective cohort study \u00b7 TriNetX US Collaborative Network \u00b7 four windows, Jun 2024 \u2013 Mar 2026",
+        "status": "Manuscript in preparation",
+        "summary": "Women with breast cancer carry more documented genitourinary morbidity than women "
+                   "without it, and receive vaginal estrogen less often. Restricting to women who "
+                   "carry the diagnosis narrows the gap; matching on everything measured widens it "
+                   "again. Alternative therapies account for about a fifteenth of the deficit.",
+        "stats": [("0.86", "rate ratio against women without"),
+                  ("13.7", "per 10,000 \u2014 the deficit that never moved"),
+                  ("16\u201329%", "less likely once matched"),
+                  ("6.6%", "of the gap explained by alternatives")],
+        "tags": ["Breast cancer", "Menopause", "GSM", "Survivorship", "Pharmacoepidemiology", "TriNetX"],
+        "page": {"kind": "static"},
     },
 
     {
@@ -2271,6 +2288,35 @@ PROJECTS = [
                 "backing up first and restoring on failure.",
             ],
             "sections": [
+                {"id": "live", "title": "Run it in your browser", "nav": "Use the builder",
+                 "intro": "The question builder is reachable at "
+                          "<a href=\"https://nsqip.henryblair.online\">nsqip.henryblair.online</a>. "
+                          "It is the same program described below, running where the data already sits \u2014 "
+                          "so a collaborator needs no Participant Use Files, no add-on files and no "
+                          "installation, only a browser.",
+                 "blocks": [
+                     {"callout": "<b>Access is granted, not requested through a form.</b> The address is "
+                                 "behind a login: you enter your email, a one-time code arrives, and you "
+                                 "are in only if that address is on the approved list. I add an address "
+                                 "after someone shows me they hold the employment and the approvals that "
+                                 "the ACS NSQIP Data Use Agreement requires, because a finished build "
+                                 "hands its user patient-level rows. There is no public sign-up, and "
+                                 "there will not be one."},
+                     {"prose": "The data never leave the machine they are licensed to. No copy of the "
+                               "Participant Use Files is made anywhere, and nothing is uploaded: the "
+                               "browser is a window onto a program running beside the files, not a "
+                               "service holding them. The builder is single-user by design \u2014 one "
+                               "study at a time \u2014 and it is only up while the machine is awake, so "
+                               "a 502 means the engine is off rather than that something broke."},
+                     {"bullets": [
+                        "<b>What you get.</b> The same twenty-one questions, the same live workbook with "
+                        "statistics written as spreadsheet formulas, the same publication figures, "
+                        "methods deck and written guide.",
+                        "<b>What you need.</b> An email address I have approved, and a browser. Nothing else.",
+                        "<b>What it costs you.</b> Nothing, and no account to create \u2014 the one-time "
+                        "code is the whole sign-in.",
+                     ]},
+                 ]},
                 {"id": "parts", "title": "What it is made of", "nav": "The parts",
                  "intro": "Nineteen Python modules, plus 247 lines of zsh that install the kit and "
                           "put a double-clickable launcher in the project folder.",
