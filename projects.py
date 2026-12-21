@@ -273,6 +273,8 @@ PROJECTS = [
                   ("6.6%", "of the gap explained by alternatives")],
         "tags": ["Breast cancer", "Menopause", "GSM", "Survivorship", "Pharmacoepidemiology", "TriNetX"],
         "page": {"kind": "static"},
+        "paper": {"pdf": "Maimo_Work/3_VE/VEB.pdf",
+                  "label": "Manuscript \u00b7 December 2026", "note": "In preparation."},
     },
 
     {
