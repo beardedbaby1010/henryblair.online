@@ -2256,7 +2256,7 @@ PROJECTS = [
                    "written guide \u2014 about eight thousand lines of Python that write sixteen thousand more of HTML, run by double-clicking one file.",
         "stats": [("8,258", "lines of Python"), ("16,280", "lines of HTML it writes"),
                   ("396", "columns mapped across years"),
-                  ("13", "PUF years, 2012\u20132024"), ("14", "statistics as live formulas")],
+                  ("14", "statistics as live formulas")],
         "tags": ["NSQIP", "Research tooling", "Reproducibility", "Python", "Health services research"],
         "page": {"kind": "auto"},
         "hub": {
