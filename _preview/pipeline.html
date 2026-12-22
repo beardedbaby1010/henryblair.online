@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pipeline that turns the NSQIP files into a finished analysis — project</title>
+<meta name="description" content="The ACS NSQIP public files are thirteen years of fixed-width text whose columns appear, vanish and change name between years. This is the toolchain I wrote to go from no research q">
+<link rel="stylesheet" href="/assets/site.css?v=b80fe7e06d">
+<link rel="stylesheet" href="/assets/project.css?v=88cff49cee">
+
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta property="og:site_name" content="Henry M. Blair">
+<meta property="og:image" content="https://henryblair.online/assets/og-image.png?v=fd726d5657">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+
+<!--SITENAV--><a class="sb-badge" href="/" aria-label="Henry M. Blair — home"><img src="/assets/headshot-badge.png?v=3bcc1f9524" alt="" width="320" height="320"></a>
+<div class="sitebar">
+  <a class="sb-brand" href="/">Henry M. Blair</a>
+  <nav class="sb-tabs"><a href="/about/">About Me</a><a href="/contact/">Contact Me</a><a href="/resume/">Resume</a><a href="/">Research Portfolio</a><a href="/abstracts/">Abstracts</a><a href="/earlier/">Earlier Work</a><a href="/other/">Other</a></nav>
+  <nav class="sb-tabs sb-right"><div class="sb-menu"><button type="button" class="sb-menubtn" aria-expanded="false" aria-haspopup="true">Projects<span class="sb-caret" aria-hidden="true"></span></button><div class="sb-menupanel" role="menu" hidden><a role="menuitem" href="/projects/adt-initiation/">ADT Initiation</a><a role="menuitem" href="/projects/ve-boxed-warning/">Vaginal Estrogen</a><a role="menuitem" href="/projects/ve-breast-cancer/">VE after Breast Cancer</a><a role="menuitem" href="/projects/nsqip-opioids/">Opioids at Discharge</a><a role="menuitem" href="/projects/nsqip-bph-bleeding/">BPH Bleeding</a><a role="menuitem" href="/projects/nsqip-same-day-discharge/">Same-Day Discharge</a><a role="menuitem" href="/projects/nsqip-rasp-vs-osp/">RASP vs OSP</a><a role="menuitem" href="/projects/nsqip-rasp-elderly/">RASP in the Elderly</a><a role="menuitem" href="/projects/nsqip-colpopexy/">Sacrocolpopexy vs SSLF</a><a role="menuitem" href="/projects/oab-pvr/">PVR Self-Estimation</a><a role="menuitem" href="/projects/oab-adi/">Deprivation & Access</a><a role="menuitem" href="/projects/nocturia-goals/">Nocturia Goals</a><a role="menuitem" href="/projects/urogyn-perceptions/">Urogyn Survey</a><a role="menuitem" href="/projects/aua-core-videos/">AUA Core Videos</a><a role="menuitem" href="/projects/maude-sealing-devices/">MAUDE Device Safety</a></div></div><a href="/in-preparation/">In Preparation</a></nav>
+</div>
+<span class="sb-fade" aria-hidden="true"></span>
+<script>(function(){function c(){var b=document.querySelector('.sitebar');if(!b)return;var f=document.querySelector('.sb-fade');var over=b.scrollWidth>b.clientWidth+1;if(f)f.style.display=over?'':'none';var a=b.querySelector('[aria-current=\'page\']');if(!a||!over)return;var x=a.offsetLeft-(b.clientWidth-a.offsetWidth)/2;b.scrollLeft=Math.max(0,Math.min(x,b.scrollWidth-b.clientWidth));}c();if(document.readyState!=='complete'){window.addEventListener('load',c);}window.addEventListener('resize',c);})();</script>
+<script>(function(){var m=document.querySelector('.sb-menu');if(!m)return;var b=m.querySelector('.sb-menubtn'),p=m.querySelector('.sb-menupanel');if(!b||!p)return;function place(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+2)+'px';var w=p.offsetWidth||220,l=Math.min(r.left,window.innerWidth-w-8);p.style.left=Math.max(8,l)+'px';}function open(){p.hidden=false;b.setAttribute('aria-expanded','true');m.classList.add('on');place();var a=p.querySelector('[aria-current=\'page\']');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}function shut(){p.hidden=true;b.setAttribute('aria-expanded','false');m.classList.remove('on');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?open():shut();});document.addEventListener('click',function(e){if(!m.contains(e.target))shut();});document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});var bar=document.querySelector('.sitebar');if(bar)bar.addEventListener('scroll',shut,{passive:true});window.addEventListener('resize',function(){if(!p.hidden)place();});p.addEventListener('click',function(e){if(e.target.tagName==='A')shut();});})();</script><!--/SITENAV-->
+
+<header class="hubbar">
+  <div class="ht">A pipeline that turns the NSQIP files into a finished analysis <span>· Research tooling · ACS NSQIP Participant Use Files</span></div>
+</header>
+
+<nav class="hubside">
+  <a href="#overview">Overview</a>
+  <a href="#live">Use the builder</a>
+  <a href="#parts">The parts</a>
+  <a href="#run">A run</a>
+  <a href="#repro">Reproducibility</a>
+  <a href="#produces">What it produces</a>
+  <a href="#stats">The statistics</a>
+  <a href="#data">Data handling</a>
+  <a href="#question">The question</a>
+  <a href="#approach">How it is done</a>
+  <a href="#next">What comes next</a>
+  <div class="sidefoot">Henry M. Blair<br>Department of Urology, Maimonides Medical Center</div>
+</nav>
+
+<main class="hub">
+<section id="overview" class="sec">
+  <div class="masthead2">
+    <div class="tag">Research tooling · ACS NSQIP Participant Use Files</div>
+    <h1>A pipeline that turns the NSQIP files into a finished analysis</h1>
+    <p class="authors">Henry M. Blair</p>
+    <p class="lede">Most of the work in a database study is not the analysis. It is turning a vague idea into an answerable question, finding out whether the data can answer it, and then rebuilding the whole thing when a variable turns out to be missing in 2014. This is the machinery I built so that stops being the work.</p>
+  </div>
+  <div class="statrow"><div class="stat"><div class="statv">8,258</div><div class="statl">lines of Python</div></div><div class="stat"><div class="statv">16,280</div><div class="statl">lines of HTML it writes</div></div><div class="stat"><div class="statv">396</div><div class="statl">columns mapped across years</div></div><div class="stat"><div class="statv">13</div><div class="statl">PUF years, 2012–2024</div></div><div class="stat"><div class="statv">14</div><div class="statl">statistics as live formulas</div></div></div>
+  <div class="callout"><b>Status.</b> In active use. Every NSQIP analysis on this site — bleeding after TURP, PVP and HoLEP; open versus robotic simple prostatectomy; prostatectomy in the elderly and frail; same-day discharge after robotic prostatectomy; opioids at discharge; sacrocolpopexy versus sacrospinous fixation — was produced by this pipeline.</div>
+</section>
+
+<section id="live" class="sec">
+  <h2>Run it in your browser</h2>
+  <p class="secintro">The question builder is reachable at <a href="https://nsqip.henryblair.online">nsqip.henryblair.online</a>. It is the same program described below, running where the data already sits — so a collaborator needs no Participant Use Files, no add-on files and no installation, only a browser.</p>
+  <div class="callout"><b>Access is granted, not requested through a form.</b> The address is behind a login: you enter your email, a one-time code arrives, and you are in only if that address is on the approved list. I add an address after someone shows me they hold the employment and the approvals that the ACS NSQIP Data Use Agreement requires, because a finished build hands its user patient-level rows. There is no public sign-up, and there will not be one.</div>
+  <p>The data never leave the machine they are licensed to. No copy of the Participant Use Files is made anywhere, and nothing is uploaded: the browser is a window onto a program running beside the files, not a service holding them. The builder is single-user by design — one study at a time — and it is only up while the machine is awake, so a 502 means the engine is off rather than that something broke.</p>
+  <ul class="pitfalls"><li><b>What you get.</b> The same twenty-one questions, the same live workbook with statistics written as spreadsheet formulas, the same publication figures, methods deck and written guide.</li><li><b>What you need.</b> An email address I have approved, and a browser. Nothing else.</li><li><b>What it costs you.</b> Nothing, and no account to create — the one-time code is the whole sign-in.</li></ul>
+</section>
+
+<section id="parts" class="sec">
+  <h2>What it is made of</h2>
+  <p class="secintro">Nineteen Python modules, plus 247 lines of zsh that install the kit and put a double-clickable launcher in the project folder.</p>
+  <div class="tblwrap"><table><thead><tr><th>Component</th><th class="n">Lines</th><th class="n">What it does</th></tr></thead><tbody><tr><td>Question builder</td><td class="n">555</td><td class="n">From no idea to one specific, feasible question</td></tr><tr><td>Suggestion library</td><td class="n">622</td><td class="n">Procedure and diagnosis presets, variables, outcomes, analyses; CPT short descriptors spelled back out</td></tr><tr><td>Catalog</td><td class="n">102</td><td class="n">Counts every primary CPT code in every year — no patient rows</td></tr><tr><td>Cohort extractor</td><td class="n">805</td><td class="n">Builds every requested cohort from the raw fixed-width files, one pass per year</td></tr><tr><td>Pipeline</td><td class="n">1,681</td><td class="n">The run itself, end to end</td></tr><tr><td>Workbook writers</td><td class="n">1,741</td><td class="n">The analysis workbook, its sheets, and the named functions pre-installed into it</td></tr><tr><td>Statistics and figures</td><td class="n">627</td><td class="n">The statistics mirror and the 300 dpi figures</td></tr><tr><td>Study designs</td><td class="n">365</td><td class="n">Multi-arm comparisons and gradients; single-cohort studies where the outcome is the question</td></tr><tr><td>Guides and slides</td><td class="n">932</td><td class="n">A written guide and a methods deck per project, plus guides for the pre-pipeline projects</td></tr><tr><td>Interfaces</td><td class="n">725</td><td class="n">The same questions, in a terminal or by clicking in Chrome</td></tr><tr><td>Maintenance</td><td class="n">275</td><td class="n">Rebuild everything; restyle an existing sheet in place</td></tr></tbody></table></div>
+</section>
+
+<section id="run" class="sec">
+  <h2>How a project runs</h2>
+  <p class="secintro">One command, and the questions do the rest. Nothing is read from the patient files until the question is settled.</p>
+  <ul class="pitfalls"><li><b>Ask.</b> The builder reads the catalog’s case and event counts and narrows a vague idea to one question, with the numbers that say whether it is answerable.</li><li><b>Extract.</b> Each yearly file is read once in chunks and every requested project takes its rows from the same pass. The originals are never modified.</li><li><b>Build.</b> A workbook is written in which every cell outside the data sheet is a formula reading named ranges — so the Settings sheet, not a rerun, changes the cohort.</li><li><b>Draw.</b> Figures come out at 300 dpi, greyscale, one message each, with the numbers printed beside the marks.</li><li><b>Explain.</b> Each project ends with an HTML guide to its own workbook and a methods deck written for that project’s codes, exclusions and analyses.</li></ul>
+  <div class="callout">The question stage runs either in a terminal or in the browser. The browser front end is a server bound to 127.0.0.1 on that machine only; nothing leaves the Mac.</div>
+</section>
+
+<section id="repro" class="sec">
+  <h2>Answers are the artefact</h2>
+  <p class="secintro">Every answer given to the builder is written to the project as it is given, which makes the run repeatable without the person who ran it.</p>
+  <ul class="pitfalls"><li>A saved answer file rebuilds the whole project with no questions asked.</li><li>Re-asking the questions starts from the previous answers, so an amendment is an edit rather than a retype.</li><li>A replay walks today’s questions using an old project’s answers into a <i>copy</i>, so a pipeline change can be inspected against the original before anything replaces it.</li><li>One command rebuilds every project to the current pipeline, backing up first and restoring on failure; published Google Sheets are left alone unless asked.</li></ul>
+</section>
+
+<section id="produces" class="sec">
+  <h2>What a project looks like when it is done</h2>
+  <p class="secintro">Every study built this way ships the same four things: a workbook where each number is a formula, a figure set drawn from that workbook, a methodology deck that explains the design to someone who has never used NSQIP, and a Start Here guide. Nothing below was hand-assembled — the pipeline wrote all of it.</p>
+  <h3>The workbook is the source of truth</h3>
+  <figure><img src="figures/workbook.jpg" alt="An outcomes table in the workbook, the formula bar showing a FLAGGING call">
+  <figcaption><b>The workbook.</b> Every cell in an outcomes table is a FLAGGING call over four numbers — two numerators and two denominators — so a count, a Wilson interval, a Katz risk ratio, a Woolf odds ratio and a Newcombe risk difference all come from one formula. Change a cohort definition and the whole table moves.</figcaption></figure>
+  <h3>Figures are drawn from it, not typed into it</h3>
+  <p>One study, every figure it produced. These are the twenty-two the pipeline drew for HoLEP against TURP — nobody asked for them one at a time, and nobody edited them afterwards. Click any of them to see it full size.</p>
+  <div class="strip">
+    <div class="stripnav"><span class="stripcount">22</span><button type="button" class="stripbtn" data-dir="-1" aria-label="Scroll left">&larr;</button><button type="button" class="stripbtn" data-dir="1" aria-label="Scroll right">&rarr;</button></div>
+    <div class="striprow" tabindex="0" role="group" aria-label="Figures from the HoLEP against TURP study"><figure><img loading="lazy" src="figures/holep-fig-01-forest.jpg" alt="Thirty-day outcomes, HoLEP against TURP"><figcaption>Thirty-day outcomes, HoLEP against TURP</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-02-rates.jpg" alt="Outcome rates side by side"><figcaption>Outcome rates side by side</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-03-trends.jpg" alt="Rates by year"><figcaption>Rates by year</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-04-subgroups.jpg" alt="The primary outcome within each subgroup"><figcaption>The primary outcome within each subgroup</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-05-flow.jpg" alt="The cohort funnel"><figcaption>The cohort funnel</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-06-risk-differences.jpg" alt="Risk differences with their intervals"><figcaption>Risk differences with their intervals</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-07-love-plot.jpg" alt="Covariate balance before and after weighting"><figcaption>Covariate balance before and after weighting</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-08-propensity.jpg" alt="The propensity-score distribution"><figcaption>The propensity-score distribution</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-09-observed-expected.jpg" alt="Observed against NSQIP-expected"><figcaption>Observed against NSQIP-expected</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-10-yearly-rr.jpg" alt="The comparison repeated in every year"><figcaption>The comparison repeated in every year</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-11-sensitivity.jpg" alt="The comparison under each alternative cohort"><figcaption>The comparison under each alternative cohort</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-12-age-bands.jpg" alt="Outcomes within ten-year age bands"><figcaption>Outcomes within ten-year age bands</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-13-frailty-asa.jpg" alt="Outcomes by mFI-5 frailty and ASA class"><figcaption>Outcomes by mFI-5 frailty and ASA class</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-14-predictors.jpg" alt="Who is at risk, with and without each characteristic"><figcaption>Who is at risk, with and without each characteristic</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-15-utilization.jpg" alt="Share of each group carrying each characteristic"><figcaption>Share of each group carrying each characteristic</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-16-length-of-stay.jpg" alt="Postoperative length of stay"><figcaption>Postoperative length of stay</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-17-readmission-by-day.jpg" alt="Cumulative readmission by postoperative day"><figcaption>Cumulative readmission by postoperative day</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-18-reasons.jpg" alt="Readmission reasons and return-to-theatre procedures"><figcaption>Readmission reasons and return-to-theatre procedures</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-19-after-discharge.jpg" alt="The share of each complication recorded after discharge"><figcaption>The share of each complication recorded after discharge</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-20-adjusted-odds.jpg" alt="Adjusted odds for every outcome"><figcaption>Adjusted odds for every outcome</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-21-predictors-by-group.jpg" alt="Predictors, group by group"><figcaption>Predictors, group by group</figcaption></figure><figure><img loading="lazy" src="figures/holep-fig-22-all-outcomes.jpg" alt="Every outcome at once (supplementary)"><figcaption>Every outcome at once (supplementary)</figcaption></figure></div>
+    <p class="tblnote"><b>Figures.</b> All twenty-two, drawn by <em>pipe_figs.py</em> from the workbook and never typed into it. ACS NSQIP 2012–2024; 9,913 HoLEP against 82,020 TURP.</p>
+  </div>
+  <h3>A deck that explains the method</h3>
+  <p>The deck is generated with the project, so it cannot drift from it. It carries the cohort funnel, the covariate list, the outcome definitions and the equations behind every interval — which is what a co-author or a reviewer actually asks for. All twenty-five pages of one study’s deck:</p>
+  <div class="strip">
+    <div class="stripnav"><span class="stripcount">25</span><button type="button" class="stripbtn" data-dir="-1" aria-label="Scroll left">&larr;</button><button type="button" class="stripbtn" data-dir="1" aria-label="Scroll right">&rarr;</button></div>
+    <div class="striprow" tabindex="0" role="group" aria-label="Every page of the methods deck"><figure><img loading="lazy" src="figures/holep-deck-01.jpg" alt="30-day outcomes: the question the deck answers"><figcaption>30-day outcomes: the question the deck answers</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-02.jpg" alt="Study overview"><figcaption>Study overview</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-03.jpg" alt="Data source: ACS NSQIP"><figcaption>Data source: ACS NSQIP</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-04.jpg" alt="Cohort construction"><figcaption>Cohort construction</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-05.jpg" alt="Cohort funnel"><figcaption>Cohort funnel</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-06.jpg" alt="Exclusions"><figcaption>Exclusions</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-07.jpg" alt="How the groups are compared"><figcaption>How the groups are compared</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-08.jpg" alt="Baseline characteristics (Table 1)"><figcaption>Baseline characteristics (Table 1)</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-09.jpg" alt="Geriatric variables (2021 onward)"><figcaption>Geriatric variables (2021 onward)</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-10.jpg" alt="Outcomes within 30 days of surgery"><figcaption>Outcomes within 30 days of surgery</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-11.jpg" alt="Two primary outcomes"><figcaption>Two primary outcomes</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-12.jpg" alt="Textbook outcome"><figcaption>Textbook outcome</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-13.jpg" alt="Acute kidney injury, graded (2022 onward)"><figcaption>Acute kidney injury, graded (2022 onward)</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-14.jpg" alt="Statistical methods"><figcaption>Statistical methods</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-15.jpg" alt="Crude comparison"><figcaption>Crude comparison</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-16.jpg" alt="Equations: risk ratio and risk difference"><figcaption>Equations: risk ratio and risk difference</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-17.jpg" alt="Equations: tests and confidence intervals"><figcaption>Equations: tests and confidence intervals</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-18.jpg" alt="Adjustment: propensity score with overlap weights"><figcaption>Adjustment: propensity score with overlap weights</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-19.jpg" alt="Sensitivity analyses"><figcaption>Sensitivity analyses</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-20.jpg" alt="E-values and numbers needed to treat"><figcaption>E-values and numbers needed to treat</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-21.jpg" alt="Trends over time"><figcaption>Trends over time</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-22.jpg" alt="Subgroup analyses"><figcaption>Subgroup analyses</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-23.jpg" alt="Observed against expected outcomes"><figcaption>Observed against expected outcomes</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-24.jpg" alt="Missing data, software and reproducibility"><figcaption>Missing data, software and reproducibility</figcaption></figure><figure><img loading="lazy" src="figures/holep-deck-25.jpg" alt="Summary"><figcaption>Summary</figcaption></figure></div>
+    <p class="tblnote"><b>The methods deck.</b> Twenty-five pages, written from the same answers that built the workbook, so the method described is the method run.</p>
+  </div>
+  <h3>And a guide for whoever picks it up next</h3>
+  <p>Thirteen sections written for someone who has never opened ACS NSQIP: what the project is, what is in the folder, every tab explained, how to change the analysis, and how to get from the sentences to an abstract.</p>
+  <div class="strip">
+    <div class="stripnav"><span class="stripcount">15</span><button type="button" class="stripbtn" data-dir="-1" aria-label="Scroll left">&larr;</button><button type="button" class="stripbtn" data-dir="1" aria-label="Scroll right">&rarr;</button></div>
+    <div class="striprow" tabindex="0" role="group" aria-label="Every section of the Start Here guide"><figure><img loading="lazy" src="figures/holep-guide-01.jpg" alt="Start Here — the title page"><figcaption>Start Here — the title page</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-02.jpg" alt="1. What this project is"><figcaption>1. What this project is</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-03.jpg" alt="2. What is in the project folder"><figcaption>2. What is in the project folder</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-04.jpg" alt="3. Opening the workbook in Google Sheets"><figcaption>3. Opening the workbook in Google Sheets</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-05.jpg" alt="4. Every tab, explained"><figcaption>4. Every tab, explained</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-06.jpg" alt="5. How FLAGGING carries the workbook"><figcaption>5. How FLAGGING carries the workbook</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-07.jpg" alt="6. The main findings"><figcaption>6. The main findings</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-08.jpg" alt="7. The figures"><figcaption>7. The figures</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-09.jpg" alt="8. Changing the analysis"><figcaption>8. Changing the analysis</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-10.jpg" alt="9. From sentences to an abstract"><figcaption>9. From sentences to an abstract</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-11.jpg" alt="10. Rebuilding and editing in Terminal"><figcaption>10. Rebuilding and editing in Terminal</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-12.jpg" alt="11. Your answers"><figcaption>11. Your answers</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-13.jpg" alt="12. Glossary"><figcaption>12. Glossary</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-14.jpg" alt="13. Questions and troubleshooting"><figcaption>13. Questions and troubleshooting</figcaption></figure><figure><img loading="lazy" src="figures/holep-guide-15.jpg" alt="Opening the outputs"><figcaption>Opening the outputs</figcaption></figure></div>
+    <p class="tblnote"><b>Start Here.</b> The whole guide, section by section, as it ships beside the workbook.</p>
+  </div>
+</section>
+
+<section id="stats" class="sec">
+  <h2>Statistics as spreadsheet formulas</h2>
+  <p class="secintro">A workbook of pasted results goes stale the moment the cohort changes. A workbook of formulas cannot.</p>
+  <ul class="pitfalls"><li>Wilson score intervals for every proportion, rather than the normal approximation that misbehaves at the small denominators subgroup analysis produces</li><li>Fisher’s exact test, with chi-squared where that is appropriate</li><li>Katz confidence intervals for risk ratios</li><li>Propensity-matched comparison flags carrying the hazard ratio, its interval and the proportional-hazards p</li><li>Formatting functions so counts, percentages, odds ratios and p-values read the same way in every table</li></ul>
+  <div class="callout">Fourteen functions in total, installed into each workbook automatically — so a collaborator opening the sheet gets working statistics rather than a screenshot of mine.</div>
+</section>
+
+<section id="data" class="sec">
+  <h2>Data handling</h2>
+  <p>The NSQIP Participant Use Files are governed by a data-use agreement. The raw files, the derived cohorts and the workbook sheet holding patient-level rows stay on approved machines and are never published, shared or committed. Nothing on this page, and no figure anywhere on this site, contains patient-level data.</p>
+</section>
+
+<section id="question" class="sec">
+  <h2>The question</h2>
+  <p>Can the distance between a half-formed research question and a defensible, reproducible analysis be made short enough that the question is the hard part again?</p>
+</section>
+
+<section id="approach" class="sec">
+  <h2>How it is being done</h2>
+  <ul class="pitfalls">
+    <li><b>Ask first, extract second.</b> A question builder walks from “no idea yet” to one specific, feasible question, checked against what the data actually contains, before a single patient row is read.</li>
+    <li><b>A catalog with no patients in it.</b> Every primary CPT code in every year is counted up front, so feasibility is judged from counts alone.</li>
+    <li><b>One map across twelve years.</b> 397 columns are tracked year by year, which is what makes a 2012–2023 cohort possible at all — the files do not agree with each other about what they contain.</li>
+    <li><b>Statistics that stay live.</b> Rather than pasting numbers, each workbook carries fourteen custom spreadsheet functions. Change the cohort and every result recalculates in place.</li>
+    <li><b>Figures and a guide, built with it.</b> Each project ends with 300 dpi greyscale figures and an HTML guide explaining how to read its own workbook.</li>
+    <li><b>Rebuild without fear.</b> One command brings every project up to the current pipeline, backing up first and restoring on failure.</li>
+  </ul>
+</section>
+
+<section id="next" class="sec">
+  <h2>What comes next</h2>
+  <p>Extending the same approach to the other national datasets these projects draw on, so a question asked of one can be asked of another without rebuilding the machinery.</p>
+</section>
+  <div class="pgfoot">This page grows as the work does.</div>
+</main>
+  <script src="/assets/figzoom.js?v=f4feae2066" defer></script>
+  <script src="/assets/strip.js?v=ce255ce51b" defer></script>
+<!--ANALYTICS--><script data-goatcounter="https://henryblair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!--/ANALYTICS-->
+</body>
+</html>

@@ -1025,7 +1025,8 @@ def material_url(url, label):
 def render_blocks(items, slug):
     """Render an ordered list of content blocks inside a hub section.
 
-    Block kinds: h3, prose, bullets, callout, figure, table, stats. A section is
+    Block kinds: h3, prose, bullets, callout, figure, gallery, table, stats. A
+    section is
     just a list of these, so a hub can be as thorough as its material allows
     without needing its own hand-written page."""
     out = []
@@ -1054,6 +1055,27 @@ def render_blocks(items, slug):
             out.append('  <figure><img src="figures/%s" alt="%s">\n'
                        '  <figcaption>%s</figcaption></figure>'
                        % (f["src"], esc(f.get("alt", f.get("caption", "")))[:120], f.get("caption", "")))
+        if "gallery" in b:
+            # A horizontal strip of thumbnails. figzoom already binds to any
+            # "figure img", so each thumbnail opens full size on click without
+            # a line of extra script; the strip itself is a scroll container,
+            # so it works with no JS at all and the arrows are a convenience.
+            g = b["gallery"]
+            shots = []
+            for it in g["items"]:
+                src, cap = (it, "") if isinstance(it, str) else (it["src"], it.get("caption", ""))
+                shots.append('<figure><img loading="lazy" src="figures/%s" alt="%s">'
+                             '<figcaption>%s</figcaption></figure>'
+                             % (esc(src), esc(cap or g.get("alt", ""))[:120], cap))
+            out.append(
+                '  <div class="strip">\n'
+                '    <div class="stripnav"><span class="stripcount">%d</span>'
+                '<button type="button" class="stripbtn" data-dir="-1" aria-label="Scroll left">&larr;</button>'
+                '<button type="button" class="stripbtn" data-dir="1" aria-label="Scroll right">&rarr;</button></div>\n'
+                '    <div class="striprow" tabindex="0" role="group" aria-label="%s">%s</div>\n'
+                '    %s\n  </div>'
+                % (len(shots), esc(g.get("label", "Thumbnails")), "".join(shots),
+                   ('<p class="tblnote">%s</p>' % g["caption"]) if g.get("caption") else ""))
         if "table" in b:
             t = b["table"]
             # the header carries the same class as the cells beneath it, so a
@@ -1421,6 +1443,7 @@ def polish_pages():
 # ------------------------------------------------------------------ cache-bust
 
 FIGZOOM_TAG = '<script src="/assets/figzoom.js" defer></script>'
+STRIP_TAG = '<script src="/assets/strip.js" defer></script>'
 
 
 def build_figzoom():
@@ -1429,7 +1452,7 @@ def build_figzoom():
     The script is self-contained and idempotent, so it only has to reach the
     page once; pages are built by three different shells, which is why this
     walks the output rather than editing a template."""
-    added = 0
+    added = strips = 0
     for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "projects")):
         dirnames[:] = [d for d in dirnames if d not in ("figures", "__pycache__")]
         for name in filenames:
@@ -1437,18 +1460,24 @@ def build_figzoom():
                 continue
             f = os.path.join(dirpath, name)
             html = open(f, encoding="utf-8", errors="replace").read()
-            if "figzoom.js" in html:
-                continue
             if "</body>" not in html:
                 continue
-            open(f, "w", encoding="utf-8").write(
-                html.replace("</body>", "  " + FIGZOOM_TAG + "\n</body>", 1))
-            added += 1
-    note("figure zoom on %d project page(s)" % added)
+            new = html
+            if "figzoom.js" not in new:
+                new = new.replace("</body>", "  " + FIGZOOM_TAG + "\n</body>", 1)
+                added += 1
+            # the strip arrows are only worth shipping where there is a strip
+            if 'class="striprow"' in new and "strip.js" not in new:
+                new = new.replace("</body>", "  " + STRIP_TAG + "\n</body>", 1)
+                strips += 1
+            if new != html:
+                open(f, "w", encoding="utf-8").write(new)
+    note("figure zoom on %d project page(s); thumbnail strips on %d" % (added, strips))
     return True
 
 
 VERSIONED = ["assets/site.css", "assets/project.css", "assets/figzoom.js",
+              "assets/strip.js",
               "assets/headshot-badge.png",
               "assets/og-image.png"]
 
