@@ -2261,10 +2261,12 @@ PROJECTS = [
         "page": {"kind": "auto"},
         "hub": {
             "people": ["Henry M. Blair"],
-            "lede": "Most of the work in a database study is not the analysis. It is turning a vague idea "
-                    "into an answerable question, finding out whether the data can answer it, and then "
-                    "rebuilding the whole thing when a variable turns out to be missing in 2014. This is "
-                    "the machinery I built so that stops being the work.",
+            "lede": "Most of the work in a database study happens before the analysis even starts: "
+                    "figuring out what you want to ask, whether the data can actually answer it, and "
+                    "inevitably redoing things when you realize you didn\u2019t account for something or "
+                    "the data isn\u2019t equipped to do something. I built this pipeline to take care of "
+                    "that stuff to make answering clinical research questions streamlined, intuitive, "
+                    "and easy.",
             "status_detail": "In active use. Every NSQIP analysis on this site \u2014 bleeding after TURP, "
                              "PVP and HoLEP; open versus robotic simple prostatectomy; prostatectomy in "
                              "the elderly and frail; same-day discharge after robotic prostatectomy; "
