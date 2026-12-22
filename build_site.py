@@ -992,7 +992,7 @@ AUTO_HUB = """<!doctype html>
 
 <header class="hubbar">
   <div class="ht">%(title)s <span>· %(kicker)s</span></div>
-</header>
+%(action)s</header>
 
 <nav class="hubside">
 %(sidenav)s
@@ -1213,6 +1213,12 @@ def build_auto_hub(p):
         "sidenav": sidenav, "sidefoot": h.get("sidefoot", "Henry M. Blair"),
         "sections": sections,
         "footnote": h.get("footnote", "This page grows as the work does."),
+        # hub["action"] puts one link in the fixed bar, so it stays in the top
+        # right however far down the page the reader is.
+        "action": ('  <a class="hubact" href="%s"%s>%s</a>\n'
+                   % (esc(h["action"]["href"]),
+                      ' target="_blank" rel="noopener"' if h["action"].get("blank", True) else "",
+                      esc(h["action"]["label"]))) if h.get("action") else "",
     }
     out = os.path.join(ROOT, "projects", p["slug"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)

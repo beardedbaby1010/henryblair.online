@@ -6,7 +6,7 @@
 <title>A pipeline that turns the NSQIP files into a finished analysis — project</title>
 <meta name="description" content="The ACS NSQIP public files are thirteen years of fixed-width text whose columns appear, vanish and change name between years. This is the toolchain I wrote to go from no research q">
 <link rel="stylesheet" href="/assets/site.css?v=b80fe7e06d">
-<link rel="stylesheet" href="/assets/project.css?v=88cff49cee">
+<link rel="stylesheet" href="/assets/project.css?v=a361679776">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -38,6 +38,7 @@
 
 <header class="hubbar">
   <div class="ht">A pipeline that turns the NSQIP files into a finished analysis <span>· Research tooling · ACS NSQIP Participant Use Files</span></div>
+  <a class="hubact" href="https://nsqip.henryblair.online/" target="_blank" rel="noopener">Open the builder</a>
 </header>
 
 <nav class="hubside">
@@ -98,7 +99,7 @@
   <h2>What a project looks like when it is done</h2>
   <p class="secintro">Every study built this way ships the same four things: a workbook where each number is a formula, a figure set drawn from that workbook, a methodology deck that explains the design to someone who has never used NSQIP, and a Start Here guide. Nothing below was hand-assembled — the pipeline wrote all of it.</p>
   <h3>The workbook is the source of truth</h3>
-  <p>Ten tabs of one finished workbook. Every cell in an outcomes table is a FLAGGING call over four numbers — two numerators and two denominators — so a count, a Wilson interval, a Katz risk ratio, a Woolf odds ratio and a Newcombe risk difference all come from one formula. Change a cohort definition on Settings and every tab moves with it.</p>
+  <p>Ten tabs of one finished workbook. Every cell in an outcomes table results from my “FLAGGING()” formula which takes four numbers — two numerators and two denominators — and then computes Wilson intervals, a Katz risk ratio, a Woolf odds ratio and a Wald risk difference, Cohen’s h, chi-squared test, z score, and p value. All the columns which spill rightward come from that formula. If you change a cohort’s definition on the Settings sheet, every value computed in this formula will change with it.</p>
   <div class="strip">
     <div class="stripnav"><span class="stripcount">10</span><button type="button" class="stripbtn" data-dir="-1" aria-label="Scroll left">&larr;</button><button type="button" class="stripbtn" data-dir="1" aria-label="Scroll right">&rarr;</button></div>
     <div class="striprow" tabindex="0" role="group" aria-label="Tabs of the HoLEP against TURP workbook"><figure><img loading="lazy" src="figures/holep-wb-01-readme.jpg" alt="README — how the workbook works, and what every tab holds"><figcaption>README — how the workbook works, and what every tab holds</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-02-settings.jpg" alt="Settings — the yellow cells are the only inputs"><figcaption>Settings — the yellow cells are the only inputs</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-03-outcomes.jpg" alt="Outcomes — the main result, with the FLAGGING call in the formula bar"><figcaption>Outcomes — the main result, with the FLAGGING call in the formula bar</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-04-table1.jpg" alt="Table 1 — baseline characteristics, one FLAGGING row each"><figcaption>Table 1 — baseline characteristics, one FLAGGING row each</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-05-sentences.jpg" alt="Sentences — written from the results, several wordings per finding"><figcaption>Sentences — written from the results, several wordings per finding</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-06-ps-diagnostics.jpg" alt="PS_Diagnostics — overlap, weights and effective sample size"><figcaption>PS_Diagnostics — overlap, weights and effective sample size</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-07-figs.jpg" alt="Figs — the live cells each figure is drawn from, figure beside them"><figcaption>Figs — the live cells each figure is drawn from, figure beside them</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-08-data-master.jpg" alt="Data_Master — one row per patient, with every exclusion flag"><figcaption>Data_Master — one row per patient, with every exclusion flag</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-09-methodology.jpg" alt="Methodology — the written methods for this project"><figcaption>Methodology — the written methods for this project</figcaption></figure><figure><img loading="lazy" src="figures/holep-wb-10-methodology-citations.jpg" alt="Methodology, continued — the equations, and their citations"><figcaption>Methodology, continued — the equations, and their citations</figcaption></figure></div>
@@ -164,8 +165,6 @@
 </main>
   <script src="/assets/figzoom.js?v=f4feae2066" defer></script>
   <script src="/assets/strip.js?v=ce255ce51b" defer></script>
-
-
 <!--ANALYTICS--><script data-goatcounter="https://henryblair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><!--/ANALYTICS-->
 </body>
 </html>

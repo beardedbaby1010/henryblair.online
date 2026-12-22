@@ -2289,6 +2289,8 @@ PROJECTS = [
                 "<b>Rebuild without fear.</b> One command brings every project up to the current pipeline, "
                 "backing up first and restoring on failure.",
             ],
+            "action": {"href": "https://nsqip.henryblair.online/",
+                       "label": "Open the builder"},
             "sections": [
                 {"id": "live", "title": "Run it in your browser", "nav": "Use the builder",
                  "intro": "The question builder is reachable at "
