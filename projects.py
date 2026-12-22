@@ -2388,7 +2388,7 @@ PROJECTS = [
                              "was hand-assembled \u2014 the pipeline wrote all of it.",
                  "blocks": [
                         {"h3": "The workbook is the source of truth"},
-                        {"prose": "Ten tabs of one finished workbook. Every cell in an outcomes table is a FLAGGING call over four numbers \u2014 two numerators and two denominators \u2014 so a count, a Wilson interval, a Katz risk ratio, a Woolf odds ratio and a Newcombe risk difference all come from one formula. Change a cohort definition on Settings and every tab moves with it."},
+                        {"prose": "Ten tabs of one finished workbook. Every cell in an outcomes table results from my \u201cFLAGGING()\u201d formula which takes four numbers \u2014 two numerators and two denominators \u2014 and then computes Wilson intervals, a Katz risk ratio, a Woolf odds ratio and a Wald risk difference, Cohen\u2019s h, chi-squared test, z score, and p value. All the columns which spill rightward come from that formula. If you change a cohort\u2019s definition on the Settings sheet, every value computed in this formula will change with it."},
                         {"gallery": {"label": "Tabs of the HoLEP against TURP workbook",
                                      "caption": "<b>The workbook.</b> Opened in Google Sheets, where the named functions come across with the file. Nothing here was typed in by hand: the yellow cells on Settings are the only inputs.",
                                      "items": [
